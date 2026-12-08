@@ -3,7 +3,7 @@ import { ArrowRight, ArrowUpRight, Mail } from "lucide-react";
 import { Boop } from "@/components/Boop";
 import { HoopoeBadge } from "@/components/HoopoeBadge";
 import { Mark } from "@/components/Mark";
-import { RainbowArc } from "@/components/RainbowArc";
+import { CodeWindow } from "@/components/CodeWindow";
 import { Reveal } from "@/components/Reveal";
 import { RtlDemo } from "@/components/RtlDemo";
 import { WideReelCard } from "@/components/WideReelCard";
@@ -36,10 +36,10 @@ export function HomePage({ locale }: HomePageProps) {
 
   return (
     <>
-      {/* 1. Hero — playful greeting, dotted rainbow, squishy monogram */}
+      {/* 1. Hero — playful greeting, floating code window, squishy monogram */}
       <section className={`container ${styles.hero}`}>
         <div className={styles.heroDecor} aria-hidden="true">
-          <RainbowArc className={styles.rainbow} />
+          <CodeWindow className={styles.codeScene} />
           <span className={`${styles.sparkle} ${styles.sparkleA}`}>
             <Star size={22} />
           </span>

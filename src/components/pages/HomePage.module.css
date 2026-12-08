@@ -704,14 +704,14 @@
     ),
     radial-gradient(
       30rem 20rem at 100% 120%,
-      rgba(94, 237, 190, 0.18),
+      rgba(255, 213, 107, 0.22),
       transparent 70%
     ),
-    linear-gradient(135deg, #ff2e88 0%, #d81b78 42%, #7c3aed 100%);
+    linear-gradient(135deg, #ff6a3d 0%, #ff2d20 42%, #a8000e 100%);
   box-shadow:
     0 8px 20px rgba(0, 0, 0, 0.35),
     0 34px 80px rgba(0, 0, 0, 0.5),
-    0 0 90px color-mix(in srgb, var(--brand) 22%, transparent);
+    0 0 90px color-mix(in srgb, var(--brand) 26%, transparent);
   color: #ffffff;
 }
 
@@ -794,7 +794,7 @@
 }
 
 .finalActions :global(.btn-primary:hover) {
-  background-color: #fff5fa;
+  background-color: #fff2f1;
   color: #160a13;
   box-shadow:
     0 6px 0 rgba(0, 0, 0, 0.28),

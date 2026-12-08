@@ -30,7 +30,7 @@
   background:
     radial-gradient(
       26rem 16rem at 80% 0%,
-      rgba(255, 46, 136, 0.45),
+      rgba(255, 59, 48, 0.45),
       transparent 60%
     ),
     radial-gradient(
@@ -58,7 +58,7 @@
 }
 
 .frameSliceActive {
-  background-color: rgba(255, 46, 136, 0.42);
+  background-color: rgba(255, 59, 48, 0.42);
 }
 
 .playheadLine {

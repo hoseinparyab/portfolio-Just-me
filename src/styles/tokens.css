@@ -6,10 +6,10 @@
   --surface-elevated: #1a212a;
   --ink: #e6ebf0;
   --ink-muted: #99a5b3;
-  --brand: #ff2e88;
+  --brand: #ff3b30;
   --on-brand: #ffffff;
-  --brand-soft: rgba(255, 46, 136, 0.12);
-  --on-brand-soft: #ffd6e7;
+  --brand-soft: rgba(255, 59, 48, 0.12);
+  --on-brand-soft: #ffd9d6;
   --accent: #8aa2ff;
   --on-accent: #0b0d11;
   --accent-soft: rgba(138, 162, 255, 0.14);
@@ -20,7 +20,7 @@
   --border: #232b35;
   --border-strong: #35424f;
 
-  /* Deep, soft shadows with a warm pink bloom */
+  /* Deep, soft shadows with a warm red bloom */
   --shadow-sm:
     0 1px 2px rgba(0, 0, 0, 0.45),
     0 2px 8px rgba(0, 0, 0, 0.25);
@@ -32,7 +32,7 @@
     0 8px 18px rgba(0, 0, 0, 0.45),
     0 28px 64px rgba(0, 0, 0, 0.55),
     0 0 0 1px rgba(255, 255, 255, 0.03) inset;
-  --glow-brand: 0 0 42px rgba(255, 46, 136, 0.28);
+  --glow-brand: 0 0 42px rgba(255, 59, 48, 0.28);
   --glow-accent: 0 0 42px rgba(138, 162, 255, 0.24);
 
   /* Typography — warm geometric sans (Wotfard-like) */
@@ -111,10 +111,10 @@
   --surface-elevated: #f5f2fb;
   --ink: #101217;
   --ink-muted: #5b6070;
-  --brand: #e0006b;
+  --brand: #d70015;
   --on-brand: #ffffff;
-  --brand-soft: #ffe3f0;
-  --on-brand-soft: #78003a;
+  --brand-soft: #ffe3e1;
+  --on-brand-soft: #6b0009;
   --accent: #4242fa;
   --on-accent: #ffffff;
   --accent-soft: #e8e9ff;
@@ -134,7 +134,7 @@
   --shadow-lg:
     0 8px 18px rgba(30, 20, 60, 0.08),
     0 28px 64px rgba(30, 20, 60, 0.14);
-  --glow-brand: 0 0 42px rgba(224, 0, 107, 0.18);
+  --glow-brand: 0 0 42px rgba(215, 0, 21, 0.18);
   --glow-accent: 0 0 42px rgba(66, 66, 250, 0.16);
 }
 
@@ -146,10 +146,10 @@
     --surface-elevated: #f5f2fb;
     --ink: #101217;
     --ink-muted: #5b6070;
-    --brand: #e0006b;
+    --brand: #d70015;
     --on-brand: #ffffff;
-    --brand-soft: #ffe3f0;
-    --on-brand-soft: #78003a;
+    --brand-soft: #ffe3e1;
+    --on-brand-soft: #6b0009;
     --accent: #4242fa;
     --on-accent: #ffffff;
     --accent-soft: #e8e9ff;
@@ -169,7 +169,7 @@
     --shadow-lg:
       0 8px 18px rgba(30, 20, 60, 0.08),
       0 28px 64px rgba(30, 20, 60, 0.14);
-    --glow-brand: 0 0 42px rgba(224, 0, 107, 0.18);
+    --glow-brand: 0 0 42px rgba(215, 0, 21, 0.18);
     --glow-accent: 0 0 42px rgba(66, 66, 250, 0.16);
   }
 }

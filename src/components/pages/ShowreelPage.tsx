@@ -35,7 +35,7 @@ export function ShowreelPage({ locale }: ShowreelPageProps) {
             aspectRatio: "16 / 9",
             borderRadius: "var(--radius-card)",
             background:
-              "radial-gradient(28rem 18rem at 80% 0%, rgba(255,46,136,0.45), transparent 60%), radial-gradient(24rem 18rem at 0% 100%, rgba(138,162,255,0.4), transparent 60%), linear-gradient(135deg, #161b24 0%, #0f131a 60%, #241633 100%)",
+              "radial-gradient(28rem 18rem at 80% 0%, rgba(255,59,48,0.45), transparent 60%), radial-gradient(24rem 18rem at 0% 100%, rgba(138,162,255,0.4), transparent 60%), linear-gradient(135deg, #161b24 0%, #0f131a 60%, #241633 100%)",
             color: "#eef2f7",
             display: "grid",
             placeItems: "center",

@@ -223,7 +223,7 @@ video {
   }
 }
 
-/* Small pink section labels, like Josh's category headings */
+/* Small red section labels, like Josh's category headings */
 .timecode {
   display: inline-flex;
   align-items: center;
@@ -401,10 +401,10 @@ video {
 .gradient-text {
   background-image: linear-gradient(
     100deg,
-    var(--brand) 0%,
-    var(--violet) 40%,
-    var(--accent) 72%,
-    var(--cyan) 100%
+    #ff4d42 0%,
+    var(--brand) 34%,
+    #ff7a2f 66%,
+    var(--highlight) 100%
   );
   background-size: 220% 100%;
   -webkit-background-clip: text;

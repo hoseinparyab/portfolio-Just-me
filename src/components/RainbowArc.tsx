@@ -8,7 +8,7 @@ const COLORS = [
   "#ffd56b",
   "#ffa45c",
   "#ff5757",
-  "#ff2e88",
+  "#e11d2e",
 ];
 
 const CX = 320;

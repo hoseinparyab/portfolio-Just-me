@@ -1,0 +1,175 @@
+:root {
+  /* Playful dark palette inspired by joshwcomeau.com */
+  --bg: #0d0f12;
+  --bg-soft: #10141a;
+  --surface: #13181f;
+  --surface-elevated: #1a212a;
+  --ink: #e6ebf0;
+  --ink-muted: #99a5b3;
+  --brand: #ff2e88;
+  --on-brand: #ffffff;
+  --brand-soft: rgba(255, 46, 136, 0.12);
+  --on-brand-soft: #ffd6e7;
+  --accent: #8aa2ff;
+  --on-accent: #0b0d11;
+  --accent-soft: rgba(138, 162, 255, 0.14);
+  --highlight: #ffd56b;
+  --mint: #5eedbe;
+  --cyan: #66ccee;
+  --violet: #b18cff;
+  --border: #232b35;
+  --border-strong: #35424f;
+
+  /* Deep, soft shadows with a warm pink bloom */
+  --shadow-sm:
+    0 1px 2px rgba(0, 0, 0, 0.45),
+    0 2px 8px rgba(0, 0, 0, 0.25);
+  --shadow-md:
+    0 2px 4px rgba(0, 0, 0, 0.4),
+    0 12px 28px rgba(0, 0, 0, 0.4),
+    0 0 0 1px rgba(255, 255, 255, 0.02) inset;
+  --shadow-lg:
+    0 8px 18px rgba(0, 0, 0, 0.45),
+    0 28px 64px rgba(0, 0, 0, 0.55),
+    0 0 0 1px rgba(255, 255, 255, 0.03) inset;
+  --glow-brand: 0 0 42px rgba(255, 46, 136, 0.28);
+  --glow-accent: 0 0 42px rgba(138, 162, 255, 0.24);
+
+  /* Typography — warm geometric sans (Wotfard-like) */
+  --font-sans: var(--font-figtree), system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+  --font-persian: var(--font-vazirmatn), "Dana", Tahoma, "Segoe UI", sans-serif;
+  --font-persian-heading: "Dana", var(--font-vazirmatn), Tahoma, "Segoe UI", sans-serif;
+  --font-mono: var(--font-red-hat-mono), ui-monospace, SFMono-Regular, Menlo,
+    Monaco, Consolas, monospace;
+
+  /* Fluid Type Scale */
+  --text-xs: clamp(0.75rem, 0.73rem + 0.1vw, 0.8125rem);
+  --text-sm: clamp(0.875rem, 0.85rem + 0.15vw, 0.9375rem);
+  --text-base: clamp(1.0625rem, 1.03rem + 0.18vw, 1.1875rem);
+  --text-lg: clamp(1.25rem, 1.15rem + 0.5vw, 1.5rem);
+  --text-xl: clamp(1.6rem, 1.35rem + 1.1vw, 2.25rem);
+  --text-2xl: clamp(2.1rem, 1.6rem + 2.2vw, 3.25rem);
+  --text-3xl: clamp(2.65rem, 1.85rem + 3.4vw, 4.25rem);
+  --text-4xl: clamp(3.1rem, 1.9rem + 4.8vw, 5.25rem);
+
+  /* 8px base spacing scale */
+  --space-1: 0.25rem; /* 4px */
+  --space-2: 0.5rem;  /* 8px */
+  --space-3: 1rem;    /* 16px */
+  --space-4: 1.5rem;  /* 24px */
+  --space-5: 2rem;    /* 32px */
+  --space-6: 3rem;    /* 48px */
+  --space-7: 4rem;    /* 64px */
+  --space-8: 6rem;    /* 96px */
+
+  /* Radii by element role */
+  --radius-sm: 8px;
+  --radius-chip: 9999px;
+  --radius-button: 12px;
+  --radius-input: 12px;
+  --radius-card: 20px;
+  --radius-panel: 28px;
+
+  /* Layout */
+  --container-max: 68rem;
+  --prose-max: 65ch;
+
+  /* Motion — Josh's springy signature easing */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --duration-fast: 160ms;
+  --duration-normal: 260ms;
+  --duration-slow: 480ms;
+  --duration-swap: 520ms;
+}
+
+@supports (transition-timing-function: linear(0, 1)) {
+  :root {
+    --ease-spring: linear(
+      0,
+      0.1407 4.43%,
+      0.9383 16.72%,
+      1.0774 20.43%,
+      1.1493 24.31%,
+      1.1629 26.95%,
+      1.1536 29.93%,
+      1.0168 43.09%,
+      0.9766 51%,
+      1.0033 76.88%,
+      1
+    );
+  }
+}
+
+/* Light theme — warm paper, inky text, same punchy accents */
+:root[data-theme="light"] {
+  --bg: #fffdf9;
+  --bg-soft: #fff6ee;
+  --surface: #ffffff;
+  --surface-elevated: #f5f2fb;
+  --ink: #101217;
+  --ink-muted: #5b6070;
+  --brand: #e0006b;
+  --on-brand: #ffffff;
+  --brand-soft: #ffe3f0;
+  --on-brand-soft: #78003a;
+  --accent: #4242fa;
+  --on-accent: #ffffff;
+  --accent-soft: #e8e9ff;
+  --highlight: #ffd633;
+  --mint: #008a5c;
+  --cyan: #0b7fa4;
+  --violet: #7a3cf0;
+  --border: #e7e4ee;
+  --border-strong: #cfcadc;
+
+  --shadow-sm:
+    0 1px 2px rgba(30, 20, 60, 0.06),
+    0 2px 8px rgba(30, 20, 60, 0.05);
+  --shadow-md:
+    0 2px 4px rgba(30, 20, 60, 0.05),
+    0 12px 28px rgba(30, 20, 60, 0.09);
+  --shadow-lg:
+    0 8px 18px rgba(30, 20, 60, 0.08),
+    0 28px 64px rgba(30, 20, 60, 0.14);
+  --glow-brand: 0 0 42px rgba(224, 0, 107, 0.18);
+  --glow-accent: 0 0 42px rgba(66, 66, 250, 0.16);
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --bg: #fffdf9;
+    --bg-soft: #fff6ee;
+    --surface: #ffffff;
+    --surface-elevated: #f5f2fb;
+    --ink: #101217;
+    --ink-muted: #5b6070;
+    --brand: #e0006b;
+    --on-brand: #ffffff;
+    --brand-soft: #ffe3f0;
+    --on-brand-soft: #78003a;
+    --accent: #4242fa;
+    --on-accent: #ffffff;
+    --accent-soft: #e8e9ff;
+    --highlight: #ffd633;
+    --mint: #008a5c;
+    --cyan: #0b7fa4;
+    --violet: #7a3cf0;
+    --border: #e7e4ee;
+    --border-strong: #cfcadc;
+
+    --shadow-sm:
+      0 1px 2px rgba(30, 20, 60, 0.06),
+      0 2px 8px rgba(30, 20, 60, 0.05);
+    --shadow-md:
+      0 2px 4px rgba(30, 20, 60, 0.05),
+      0 12px 28px rgba(30, 20, 60, 0.09);
+    --shadow-lg:
+      0 8px 18px rgba(30, 20, 60, 0.08),
+      0 28px 64px rgba(30, 20, 60, 0.14);
+    --glow-brand: 0 0 42px rgba(224, 0, 107, 0.18);
+    --glow-accent: 0 0 42px rgba(66, 66, 250, 0.16);
+  }
+}

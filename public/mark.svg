@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Hosein Paryab monogram: H and ح">
+  <!-- Latin H (left half) -->
+  <path d="M16 24 V76 M40 24 V76 M16 50 H40" />
+  <!-- Center divider -->
+  <line x1="50" y1="28" x2="50" y2="72" stroke-width="4" opacity="0.35" />
+  <!-- Persian ح (right half — provisional geometric draft) -->
+  <path d="M60 36 C65 28 78 28 84 36 C70 46 58 58 64 70 C70 80 86 78 88 68" />
+</svg>

@@ -1,0 +1,145 @@
+"use client";
+
+import { useState, type FormEvent } from "react";
+import { Mail, Send } from "lucide-react";
+import { dictionary, type Locale } from "@/lib/i18n";
+import { playSound } from "@/lib/sound";
+
+interface ContactPageProps {
+  locale: Locale;
+}
+
+export function ContactPage({ locale }: ContactPageProps) {
+  const t = dictionary[locale];
+  const [submitted, setSubmitted] = useState(false);
+
+  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    setSubmitted(true);
+    playSound("pop");
+  };
+
+  return (
+    <div className="container section" style={{ maxWidth: "46rem", display: "grid", gap: "var(--space-5)" }}>
+      <header style={{ display: "grid", gap: "var(--space-2)" }}>
+        <span className="timecode">CONTACT</span>
+        <h1 style={{ fontSize: "var(--text-2xl)" }}>{t.contact.title}</h1>
+        <p style={{ color: "var(--ink-muted)" }}>{t.contact.subtitle}</p>
+      </header>
+
+      {submitted ? (
+        <div
+          role="status"
+          style={{
+            padding: "var(--space-4)",
+            backgroundColor: "var(--brand-soft)",
+            borderRadius: "var(--radius-card)",
+            display: "grid",
+            gap: "var(--space-2)",
+          }}
+        >
+          <h2 style={{ fontSize: "var(--text-lg)" }}>{t.contact.sentTitle}</h2>
+          <p>{t.contact.sentBody}</p>
+        </div>
+      ) : (
+        <form
+          onSubmit={handleSubmit}
+          style={{
+            backgroundColor: "var(--surface)",
+            border: "1px solid var(--border)",
+            borderRadius: "var(--radius-panel)",
+            padding: "var(--space-4)",
+            boxShadow: "var(--shadow-md)",
+            display: "grid",
+            gap: "var(--space-3)",
+          }}
+        >
+          <label style={{ display: "grid", gap: "0.4rem", fontSize: "var(--text-sm)", fontWeight: 600 }}>
+            <span>{t.contact.name}</span>
+            <input
+              type="text"
+              name="name"
+              required
+              style={{
+                padding: "0.65rem 0.85rem",
+                borderRadius: "var(--radius-input)",
+                border: "1px solid var(--border-strong)",
+                backgroundColor: "var(--bg)",
+                color: "var(--ink)",
+                font: "inherit",
+              }}
+            />
+          </label>
+
+          <label style={{ display: "grid", gap: "0.4rem", fontSize: "var(--text-sm)", fontWeight: 600 }}>
+            <span>{t.contact.email}</span>
+            <input
+              type="email"
+              name="email"
+              required
+              style={{
+                padding: "0.65rem 0.85rem",
+                borderRadius: "var(--radius-input)",
+                border: "1px solid var(--border-strong)",
+                backgroundColor: "var(--bg)",
+                color: "var(--ink)",
+                font: "inherit",
+              }}
+            />
+          </label>
+
+          <label style={{ display: "grid", gap: "0.4rem", fontSize: "var(--text-sm)", fontWeight: 600 }}>
+            <span>{t.contact.message}</span>
+            <textarea
+              name="message"
+              rows={5}
+              required
+              style={{
+                padding: "0.65rem 0.85rem",
+                borderRadius: "var(--radius-input)",
+                border: "1px solid var(--border-strong)",
+                backgroundColor: "var(--bg)",
+                color: "var(--ink)",
+                font: "inherit",
+                resize: "vertical",
+              }}
+            />
+          </label>
+
+          <div>
+            <button type="submit" className="btn btn-primary">
+              <Send size={15} aria-hidden="true" />
+              <span>{t.contact.send}</span>
+            </button>
+          </div>
+        </form>
+      )}
+
+      <section style={{ display: "grid", gap: "var(--space-2)" }}>
+        <h2 style={{ fontSize: "var(--text-lg)" }}>{t.contact.directTitle}</h2>
+        <div style={{ display: "flex", flexWrap: "wrap", gap: "var(--space-2)" }}>
+          <a href="mailto:hoseinparyab1@gmail.com" className="btn btn-secondary">
+            <Mail size={15} aria-hidden="true" />
+            <span>hoseinparyab1@gmail.com</span>
+          </a>
+          <a
+            href="https://github.com/hoseinparyab"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn btn-secondary"
+          >
+            {t.home.github}
+          </a>
+          <a
+            href="https://www.linkedin.com/in/hosein-paryab"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn btn-secondary"
+          >
+            {t.home.linkedin}
+          </a>
+        </div>
+      </section>
+    </div>
+  );
+}

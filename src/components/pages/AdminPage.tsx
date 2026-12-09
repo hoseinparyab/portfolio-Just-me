@@ -3,7 +3,9 @@
 import Link from "next/link";
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 import {
+  AlertTriangle,
   Check,
+  CheckCircle2,
   Edit3,
   ExternalLink,
   FolderKanban,
@@ -12,10 +14,13 @@ import {
   Mail,
   Plus,
   Trash2,
+  X,
+  XCircle,
 } from "lucide-react";
 import type { CaseStudyKind, CaseStudyWithBody } from "@/lib/content";
 import type { ContactMessage } from "@/lib/messages-store";
 import { localePath, type Locale } from "@/lib/i18n";
+import { playSound } from "@/lib/sound";
 import styles from "./AdminPage.module.css";
 
 interface AdminPageProps {
@@ -45,6 +50,18 @@ const EMPTY_FORM: CaseStudyWithBody = {
   content: "## Process\n\n\n## Solution\n\n<!-- fa -->\n\n## فرآیند\n\n\n## راه‌حل\n",
 };
 
+type ToastKind = "success" | "error" | "warning";
+
+interface AdminToast {
+  id: string;
+  kind: ToastKind;
+  text: string;
+}
+
+type ConfirmTarget =
+  | { type: "work"; slug: string; label: string }
+  | { type: "message"; id: string; label: string };
+
 export function AdminPage({ locale, initialAuthenticated }: AdminPageProps) {
   const isFa = locale === "fa";
   const [authed, setAuthed] = useState(initialAuthenticated);
@@ -56,10 +73,25 @@ export function AdminPage({ locale, initialAuthenticated }: AdminPageProps) {
   const [messages, setMessages] = useState<ContactMessage[]>([]);
   const [dbStatus, setDbStatus] = useState<"mongodb" | "file-fallback" | "checking">("checking");
   const [loading, setLoading] = useState(false);
-  const [statusMsg, setStatusMsg] = useState<string | null>(null);
+  const [toasts, setToasts] = useState<AdminToast[]>([]);
+  const [showDbWarning, setShowDbWarning] = useState(true);
+  const [confirmTarget, setConfirmTarget] = useState<ConfirmTarget | null>(null);
 
   const [editing, setEditing] = useState<CaseStudyWithBody | null>(null);
   const [isCreating, setIsCreating] = useState(false);
+
+  const pushToast = useCallback((kind: ToastKind, text: string) => {
+    const id = `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
+    setToasts((prev) => [...prev, { id, kind, text }]);
+    playSound(kind === "success" ? "pop" : "toggle");
+    window.setTimeout(() => {
+      setToasts((prev) => prev.filter((item) => item.id !== id));
+    }, 4500);
+  }, []);
+
+  const dismissToast = (id: string) => {
+    setToasts((prev) => prev.filter((item) => item.id !== id));
+  };
 
   const loadData = useCallback(async () => {
     setLoading(true);
@@ -106,22 +138,24 @@ export function AdminPage({ locale, initialAuthenticated }: AdminPageProps) {
     });
     if (!res.ok) {
       setAuthError(isFa ? "رمز عبور اشتباه است." : "Invalid password.");
+      playSound("toggle");
       return;
     }
     setPassword("");
     setAuthed(true);
+    pushToast("success", isFa ? "با موفقیت وارد پنل مدیریت شدید." : "Signed in to admin panel.");
   };
 
   const handleLogout = async () => {
     await fetch("/api/admin/logout", { method: "POST" });
     setAuthed(false);
     setEditing(null);
+    pushToast("success", isFa ? "از پنل خارج شدید." : "Signed out.");
   };
 
   const handleSaveCaseStudy = async (e: FormEvent) => {
     e.preventDefault();
     if (!editing) return;
-    setStatusMsg(null);
 
     const url = isCreating
       ? "/api/admin/work"
@@ -136,22 +170,50 @@ export function AdminPage({ locale, initialAuthenticated }: AdminPageProps) {
 
     if (!res.ok) {
       const err = (await res.json()) as { error?: string };
-      setStatusMsg(err.error || (isFa ? "خطا در ذخیره" : "Save failed"));
+      pushToast("error", err.error || (isFa ? "خطا در ذخیره پروژه." : "Failed to save case study."));
       return;
     }
 
-    setStatusMsg(isFa ? "پروژه ذخیره شد." : "Case study saved.");
+    pushToast(
+      "success",
+      isCreating
+        ? isFa
+          ? "پروژه جدید با موفقیت ایجاد شد."
+          : "Case study created successfully."
+        : isFa
+        ? "تغییرات پروژه ذخیره شد."
+        : "Case study updated."
+    );
     setEditing(null);
     setIsCreating(false);
     await loadData();
   };
 
-  const handleDeleteCaseStudy = async (slug: string) => {
-    const res = await fetch(`/api/admin/work/${slug}`, { method: "DELETE" });
-    if (res.ok) {
-      setStatusMsg(isFa ? "پروژه حذف شد." : "Case study deleted.");
-      await loadData();
+  const handleConfirmDelete = async () => {
+    if (!confirmTarget) return;
+    if (confirmTarget.type === "work") {
+      const res = await fetch(`/api/admin/work/${confirmTarget.slug}`, {
+        method: "DELETE",
+      });
+      if (res.ok) {
+        pushToast("success", isFa ? "پروژه با موفقیت حذف شد." : "Case study deleted.");
+        await loadData();
+      } else {
+        pushToast("error", isFa ? "حذف پروژه ناموفق بود." : "Failed to delete case study.");
+      }
+    } else {
+      const res = await fetch(
+        `/api/admin/messages?id=${encodeURIComponent(confirmTarget.id)}`,
+        { method: "DELETE" }
+      );
+      if (res.ok) {
+        pushToast("success", isFa ? "پیام حذف شد." : "Message deleted.");
+        await loadData();
+      } else {
+        pushToast("error", isFa ? "حذف پیام ناموفق بود." : "Failed to delete message.");
+      }
     }
+    setConfirmTarget(null);
   };
 
   const handleToggleMessageRead = async (id: string, read: boolean) => {
@@ -161,16 +223,19 @@ export function AdminPage({ locale, initialAuthenticated }: AdminPageProps) {
       body: JSON.stringify({ id, read }),
     });
     if (res.ok) {
+      pushToast(
+        "success",
+        read
+          ? isFa
+            ? "پیام به عنوان خوانده‌شده علامت خورد."
+            : "Message marked as read."
+          : isFa
+          ? "پیام به عنوان خوانده‌نشده علامت خورد."
+          : "Message marked as unread."
+      );
       await loadData();
-    }
-  };
-
-  const handleDeleteMessage = async (id: string) => {
-    const res = await fetch(`/api/admin/messages?id=${encodeURIComponent(id)}`, {
-      method: "DELETE",
-    });
-    if (res.ok) {
-      await loadData();
+    } else {
+      pushToast("error", isFa ? "تغییر وضعیت پیام ناموفق بود." : "Failed to update message.");
     }
   };
 
@@ -201,9 +266,20 @@ export function AdminPage({ locale, initialAuthenticated }: AdminPageProps) {
           </label>
 
           {authError && (
-            <p role="alert" style={{ color: "var(--brand)", fontSize: "var(--text-sm)" }}>
-              {authError}
-            </p>
+            <div role="alert" className={`${styles.alertBanner} ${styles.alertError}`}>
+              <div className={styles.alertContent}>
+                <XCircle size={18} aria-hidden="true" />
+                <span>{authError}</span>
+              </div>
+              <button
+                type="button"
+                className={styles.alertClose}
+                onClick={() => setAuthError(null)}
+                aria-label="Close"
+              >
+                <X size={15} aria-hidden="true" />
+              </button>
+            </div>
           )}
 
           <button type="submit" className="btn btn-primary">
@@ -311,19 +387,25 @@ export function AdminPage({ locale, initialAuthenticated }: AdminPageProps) {
         </a>
       </div>
 
-      {statusMsg && (
-        <p
-          role="status"
-          style={{
-            padding: "0.75rem 1rem",
-            borderRadius: "var(--radius-button)",
-            background: "var(--brand-soft)",
-            color: "var(--on-brand-soft)",
-            fontSize: "var(--text-sm)",
-          }}
-        >
-          {statusMsg}
-        </p>
+      {dbStatus === "file-fallback" && showDbWarning && (
+        <div role="status" className={`${styles.alertBanner} ${styles.alertWarning}`}>
+          <div className={styles.alertContent}>
+            <AlertTriangle size={18} aria-hidden="true" />
+            <span>
+              {isFa
+                ? "متغیر MONGODB_URI تنظیم نشده است؛ داده‌ها فعلاً در فایل‌های لوکال ذخیره می‌شوند."
+                : "MONGODB_URI is not configured; changes are saved to local files."}
+            </span>
+          </div>
+          <button
+            type="button"
+            className={styles.alertClose}
+            onClick={() => setShowDbWarning(false)}
+            aria-label="Dismiss warning"
+          >
+            <X size={15} aria-hidden="true" />
+          </button>
+        </div>
       )}
 
       {/* Tabs */}
@@ -707,7 +789,13 @@ export function AdminPage({ locale, initialAuthenticated }: AdminPageProps) {
                 <button
                   type="button"
                   className="btn btn-secondary"
-                  onClick={() => void handleDeleteCaseStudy(cs.slug)}
+                  onClick={() =>
+                    setConfirmTarget({
+                      type: "work",
+                      slug: cs.slug,
+                      label: isFa && cs.titleFa ? cs.titleFa : cs.title,
+                    })
+                  }
                   aria-label={`Delete ${cs.slug}`}
                 >
                   <Trash2 size={14} aria-hidden="true" />
@@ -772,7 +860,13 @@ export function AdminPage({ locale, initialAuthenticated }: AdminPageProps) {
                   <button
                     type="button"
                     className="btn btn-secondary"
-                    onClick={() => void handleDeleteMessage(msg.id)}
+                    onClick={() =>
+                      setConfirmTarget({
+                        type: "message",
+                        id: msg.id,
+                        label: msg.name,
+                      })
+                    }
                     aria-label={`Delete message from ${msg.name}`}
                   >
                     <Trash2 size={14} aria-hidden="true" />
@@ -781,6 +875,82 @@ export function AdminPage({ locale, initialAuthenticated }: AdminPageProps) {
               </div>
             ))
           )}
+        </div>
+      )}
+
+      {/* Delete Confirmation Modal */}
+      {confirmTarget && (
+        <div
+          className={styles.modalBackdrop}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="confirm-delete-title"
+        >
+          <div className={styles.modalCard}>
+            <div className={styles.alertContent}>
+              <AlertTriangle size={20} style={{ color: "var(--brand)" }} aria-hidden="true" />
+              <div style={{ display: "grid", gap: "0.35rem" }}>
+                <h2 id="confirm-delete-title" style={{ fontSize: "var(--text-lg)" }}>
+                  {isFa ? "تأیید حذف" : "Confirm Delete"}
+                </h2>
+                <p style={{ fontSize: "var(--text-sm)", color: "var(--ink-muted)" }}>
+                  {isFa
+                    ? `آیا از حذف «${confirmTarget.label}» مطمئن هستید؟ این عملیات قابل بازگشت نیست.`
+                    : `Are you sure you want to delete "${confirmTarget.label}"? This action cannot be undone.`}
+                </p>
+              </div>
+            </div>
+
+            <div className={styles.modalActions}>
+              <button
+                type="button"
+                className="btn btn-secondary"
+                onClick={() => setConfirmTarget(null)}
+              >
+                {isFa ? "انصراف" : "Cancel"}
+              </button>
+              <button
+                type="button"
+                className="btn btn-primary"
+                onClick={() => void handleConfirmDelete()}
+              >
+                <Trash2 size={14} aria-hidden="true" />
+                <span>{isFa ? "بله، حذف کن" : "Delete"}</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Floating Toast Stack */}
+      {toasts.length > 0 && (
+        <div className={styles.toastStack} aria-live="polite">
+          {toasts.map((toast) => {
+            const kindClass =
+              toast.kind === "success"
+                ? styles.alertSuccess
+                : toast.kind === "error"
+                ? styles.alertError
+                : styles.alertWarning;
+            return (
+              <div key={toast.id} className={`${styles.toast} ${kindClass}`}>
+                <div className={styles.alertContent}>
+                  {toast.kind === "success" && <CheckCircle2 size={18} aria-hidden="true" />}
+                  {toast.kind === "error" && <XCircle size={18} aria-hidden="true" />}
+                  {toast.kind === "warning" && <AlertTriangle size={18} aria-hidden="true" />}
+                  <span>{toast.text}</span>
+                </div>
+                <button
+                  type="button"
+                  className={styles.alertClose}
+                  onClick={() => dismissToast(toast.id)}
+                  aria-label="Close notification"
+                >
+                  <X size={15} aria-hidden="true" />
+                </button>
+              </div>
+            );
+          })}
         </div>
       )}
     </div>

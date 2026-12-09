@@ -200,3 +200,142 @@
   flex-wrap: wrap;
   gap: 0.6rem;
 }
+
+/* Alerts & Toast Notifications */
+.alertBanner {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: 0.9rem 1.1rem;
+  border-radius: var(--radius-button);
+  border: 1px solid var(--border);
+  font-size: var(--text-sm);
+  line-height: 1.55;
+  animation: alert-in 320ms var(--ease-out) both;
+}
+
+.alertContent {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+}
+
+.alertSuccess {
+  background: color-mix(in srgb, var(--mint) 12%, var(--surface));
+  border-color: color-mix(in srgb, var(--mint) 45%, var(--border));
+  color: var(--ink);
+}
+
+.alertSuccess svg {
+  color: var(--mint);
+  flex-shrink: 0;
+  margin-block-start: 2px;
+}
+
+.alertError {
+  background: color-mix(in srgb, var(--brand) 14%, var(--surface));
+  border-color: color-mix(in srgb, var(--brand) 55%, var(--border));
+  color: var(--ink);
+}
+
+.alertError svg {
+  color: var(--brand);
+  flex-shrink: 0;
+  margin-block-start: 2px;
+}
+
+.alertWarning {
+  background: color-mix(in srgb, var(--highlight) 12%, var(--surface));
+  border-color: color-mix(in srgb, var(--highlight) 45%, var(--border));
+  color: var(--ink);
+}
+
+.alertWarning svg {
+  color: var(--highlight);
+  flex-shrink: 0;
+  margin-block-start: 2px;
+}
+
+.alertClose {
+  background: transparent;
+  border: none;
+  color: var(--ink-muted);
+  cursor: pointer;
+  padding: 0.15rem;
+  border-radius: 6px;
+  display: grid;
+  place-items: center;
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+.alertClose:hover {
+  color: var(--ink);
+}
+
+.toastStack {
+  position: fixed;
+  inset-block-end: 1.25rem;
+  inset-inline-end: 1.25rem;
+  z-index: 250;
+  display: grid;
+  gap: 0.6rem;
+  inline-size: min(24rem, calc(100vw - 2.5rem));
+}
+
+.toast {
+  composes: alertBanner;
+  box-shadow: var(--shadow-lg);
+}
+
+/* Delete Confirmation Modal */
+.modalBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 260;
+  display: grid;
+  place-items: center;
+  padding: var(--space-3);
+  background: rgba(8, 10, 14, 0.7);
+  backdrop-filter: blur(6px);
+  animation: fade-in 220ms var(--ease-out) both;
+}
+
+.modalCard {
+  inline-size: min(28rem, 100%);
+  padding: var(--space-4);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-lg);
+  display: grid;
+  gap: var(--space-3);
+  animation: alert-in 280ms var(--ease-out) both;
+}
+
+.modalActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.65rem;
+}
+
+@keyframes alert-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

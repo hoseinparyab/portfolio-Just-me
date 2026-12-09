@@ -264,14 +264,11 @@
   text-align: center;
 }
 
-.heroWordmark {
-  font-size: 2rem;
-}
-
-@media (min-width: 64rem) {
-  .heroWordmark {
-    font-size: 2.2rem;
-  }
+.heroMonogram {
+  inline-size: clamp(5.25rem, 9vw, 7rem);
+  block-size: auto;
+  border-radius: 24%;
+  filter: drop-shadow(0 14px 28px rgba(0, 0, 0, 0.32));
 }
 
 /* ============ Shared section chrome ============ */

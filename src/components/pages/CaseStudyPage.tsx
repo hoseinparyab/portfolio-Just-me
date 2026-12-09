@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import { ArrowLeft, Code2, ExternalLink, Figma } from "lucide-react";
-import { getAllCaseStudies, getCaseStudyBySlug } from "@/lib/content";
+import { bodyForLocale, getAllCaseStudies, getCaseStudyBySlug } from "@/lib/content";
 import { dictionary, localePath, type Locale } from "@/lib/i18n";
 
 interface CaseStudyPageProps {
@@ -119,7 +119,7 @@ export async function CaseStudyPage({ locale, slug }: CaseStudyPageProps) {
           { label: locale === "fa" ? "نوع" : "TYPE", value: t.work.kinds[cs.kind] },
           {
             label: locale === "fa" ? "وضعیت" : "STATUS",
-            value: cs.draft ? t.work.sampleBadge : "Published",
+            value: cs.draft ? t.work.sampleBadge : t.work.published,
           },
         ].map((item) => (
           <div
@@ -159,7 +159,7 @@ export async function CaseStudyPage({ locale, slug }: CaseStudyPageProps) {
 
       <section style={{ display: "grid", gap: "var(--space-3)" }}>
         <span className="timecode">00:02:10 — PROCESS</span>
-        <MDXRemote source={cs.content} />
+        <MDXRemote source={bodyForLocale(cs.content, locale)} />
       </section>
 
       <aside

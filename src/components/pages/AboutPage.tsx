@@ -46,13 +46,13 @@ export function AboutPage({ locale }: AboutPageProps) {
           title: "برنامه‌نویس بک‌اند فریلنس",
           period: "بیش از ۶ سال",
           body:
-            "ساخت و تحویل سیستم‌های مدیریت محتوا و فروشگاه‌های آنلاین با Laravel، PHP و MySQL؛ همراه با پیاده‌سازی رابط‌های فرانت‌اند با HTML، CSS، JavaScript و Bootstrap.",
+            "ساخت و تحویل سیستم‌های مدیریت محتوا و فروشگاه‌های آنلاین با Laravel، PHP و MySQL؛ همراه با پیاده‌سازی رابط‌های فرانت‌اند با HTML، CSS، JavaScript و Bootstrap. همچنین توسعه و انتشار دو محصول زنده: دسترسا و پرفکت آیکون.",
         }
       : {
           title: "Freelance Back-End Developer",
           period: "6+ years",
           body:
-            "Built and delivered CMS platforms and online stores with Laravel, PHP and MySQL, plus the front-end layer in HTML, CSS, JavaScript and Bootstrap.",
+            "Built and delivered CMS platforms and online stores with Laravel, PHP and MySQL, plus the front-end layer in HTML, CSS, JavaScript and Bootstrap. Also independently built and shipped two live products: Dastresa and Perfect Icon.",
         };
 
   const courses =
@@ -68,6 +68,33 @@ export function AboutPage({ locale }: AboutPageProps) {
           "Laravel Specialist — Sonlearn",
           "Comprehensive Laravel — Toplearn",
           "Comprehensive PHP — Toplearn",
+        ];
+
+  const products =
+    locale === "fa"
+      ? [
+          {
+            name: "دسترسا",
+            href: "https://dastresa.ir/",
+            body: "ابزار دسترس‌پذیری و مطالعهٔ وب برای افراد دارای معلولیت و سالمندان: حالت مطالعه، کنتراست بالا، تایپوگرافی قابل تنظیم و ناوبری کیبورد.",
+          },
+          {
+            name: "پرفکت آیکون",
+            href: "https://perfecticon.ir/",
+            body: "کتابخانهٔ آیکون رایگان و متن‌باز برای طراحان و توسعه‌دهندگان ایرانی، با هزاران آیکون، جستجو و مستندات React/npm و Figma.",
+          },
+        ]
+      : [
+          {
+            name: "Dastresa",
+            href: "https://dastresa.ir/",
+            body: "A web accessibility and reading tool for people with disabilities and older users: reading mode, high contrast, adjustable typography and keyboard navigation.",
+          },
+          {
+            name: "Perfect Icon",
+            href: "https://perfecticon.ir/",
+            body: "A free, open-source icon library for Iranian designers and developers, with thousands of icons, search and React/npm and Figma docs.",
+          },
         ];
 
   return (
@@ -130,6 +157,35 @@ export function AboutPage({ locale }: AboutPageProps) {
         <p style={{ color: "var(--ink-muted)", fontSize: "var(--text-sm)" }}>
           {experience.body}
         </p>
+      </section>
+
+      <section
+        style={{
+          padding: "var(--space-4)",
+          backgroundColor: "var(--surface)",
+          border: "1px solid var(--border)",
+          borderRadius: "var(--radius-card)",
+          display: "grid",
+          gap: "var(--space-2)",
+        }}
+      >
+        <h2 style={{ fontSize: "var(--text-lg)" }}>{t.about.productsTitle}</h2>
+        <ul style={{ margin: 0, paddingInlineStart: "1.2rem", color: "var(--ink-muted)", fontSize: "var(--text-sm)", display: "grid", gap: "0.55rem" }}>
+          {products.map((product) => (
+            <li key={product.name}>
+              <a
+                href={product.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{ fontWeight: 650, color: "var(--brand)" }}
+              >
+                {product.name}
+              </a>
+              {" — "}
+              {product.body}
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section

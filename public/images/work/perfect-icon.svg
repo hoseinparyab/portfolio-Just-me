@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="800" y2="500" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#160E20" />
+      <stop offset="1" stop-color="#241026" />
+    </linearGradient>
+    <linearGradient id="accent" x1="100" y1="100" x2="700" y2="420" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#7C7CFF" />
+      <stop offset="1" stop-color="#FF3B30" />
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" rx="24" fill="url(#bg)" />
+  <circle cx="690" cy="80" r="170" fill="#7C7CFF" fill-opacity="0.16" />
+  <circle cx="110" cy="440" r="180" fill="#FF3B30" fill-opacity="0.1" />
+  <rect x="56" y="56" width="688" height="388" rx="20" fill="#120B19" stroke="#7C7CFF" stroke-opacity="0.3" stroke-width="2" />
+  <rect x="88" y="90" width="220" height="18" rx="9" fill="url(#accent)" />
+  <rect x="88" y="120" width="360" height="10" rx="5" fill="#FBF8FF" fill-opacity="0.14" />
+  <g stroke="#FBF8FF" stroke-opacity="0.55" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="104" y="190" width="64" height="64" rx="14" fill="#FBF8FF" fill-opacity="0.05" />
+    <path d="M120 236l14-16 10 12 8-8 10 12" />
+    <rect x="192" y="190" width="64" height="64" rx="14" fill="#FBF8FF" fill-opacity="0.05" />
+    <circle cx="224" cy="216" r="9" />
+    <path d="M208 244c3-10 10-15 16-15s13 5 16 15" />
+    <rect x="280" y="190" width="64" height="64" rx="14" fill="#FBF8FF" fill-opacity="0.05" />
+    <path d="M312 236c-14-10-20-18-20-25a10 10 0 0118-6 10 10 0 0118 6c0 7-6 15-20 25z" />
+    <rect x="368" y="190" width="64" height="64" rx="14" fill="#FBF8FF" fill-opacity="0.05" />
+    <circle cx="400" cy="222" r="11" />
+    <path d="M400 222v18M392 212l-8-6M408 212l8-6M386 240h28" />
+    <rect x="456" y="190" width="64" height="64" rx="14" fill="#FBF8FF" fill-opacity="0.05" />
+    <circle cx="488" cy="220" r="12" />
+    <path d="M497 231l10 10" />
+    <rect x="544" y="190" width="64" height="64" rx="14" fill="#FBF8FF" fill-opacity="0.05" />
+    <path d="M576 210l6 13 14 2-10 10 2 14-12-7-12 7 2-14-10-10 14-2z" />
+    <rect x="632" y="190" width="64" height="64" rx="14" fill="#FBF8FF" fill-opacity="0.05" />
+    <path d="M652 238v-22h24v22M652 216l12-10 12 10M664 238v12" />
+  </g>
+  <rect x="88" y="300" width="220" height="14" rx="7" fill="#7C7CFF" fill-opacity="0.35" />
+  <rect x="88" y="326" width="360" height="10" rx="5" fill="#FBF8FF" fill-opacity="0.12" />
+  <text x="88" y="412" fill="#FBF8FF" fill-opacity="0.62" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18">Perfect Icon · 2,400+ icons · open source</text>
+</svg>

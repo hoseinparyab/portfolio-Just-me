@@ -28,7 +28,7 @@ function Star({ size = 18 }: { size?: number }) {
 
 export function HomePage({ locale }: HomePageProps) {
   const t = dictionary[locale];
-  const caseStudies = getAllCaseStudies().slice(0, 3);
+  const caseStudies = getAllCaseStudies();
 
   const stackGroups =
     locale === "fa"

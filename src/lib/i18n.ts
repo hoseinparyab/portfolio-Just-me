@@ -47,7 +47,7 @@ export const dictionary = {
     home: {
       featuredTitle: "Selected Work",
       featuredSubtitle:
-        "Laravel and PHP platforms for e-commerce, content and client products.",
+        "Live products I built and shipped, plus Laravel and PHP platforms for e-commerce, content and client work.",
       timecodeWork: "00:00:18",
       stackTitle: "Tools I work with",
       stackSubtitle:
@@ -65,10 +65,10 @@ export const dictionary = {
       factsLabel: "Quick facts",
       facts: [
         { label: "Experience", value: "6 years" },
+        { label: "Live products", value: "2 launched" },
         { label: "Online stores", value: "6 shipped" },
         { label: "Focus", value: "CMS & e-commerce" },
         { label: "Based in", value: "Qaem Shahr, Iran" },
-        { label: "Work mode", value: "Remote-friendly" },
       ],
       finalTitle: "Let's build a back end that holds up",
       finalSubtitle:
@@ -87,13 +87,15 @@ export const dictionary = {
       whoUsesIt: "Who uses this & why",
       backToWork: "Back to home",
       sampleBadge: "Draft",
+      published: "Published",
       todoNote: "Project details.",
       links: {
         figma: "Figma file",
-        demo: "Live demo",
+        demo: "Visit live site",
         repo: "Source repo",
       },
       kinds: {
+        product: "Live product",
         laravel: "Laravel",
         php: "PHP",
         commercial: "Commercial",
@@ -108,6 +110,7 @@ export const dictionary = {
       availabilityBody:
         "Currently open to freelance Laravel/PHP projects and full-time remote back-end roles.",
       experienceTitle: "Experience",
+      productsTitle: "Products I built",
       educationTitle: "Education",
       coursesTitle: "Courses",
     },
@@ -172,7 +175,7 @@ export const dictionary = {
     home: {
       featuredTitle: "کارهای برگزیده",
       featuredSubtitle:
-        "پلتفرم‌های Laravel و PHP برای فروشگاه، محتوا و محصولات کارفرما.",
+        "محصولاتی که ساخته و منتشر کرده‌ام، همراه با پلتفرم‌های Laravel و PHP برای فروشگاه، محتوا و پروژه‌های کارفرما.",
       timecodeWork: "00:00:18",
       stackTitle: "ابزارهایی که با آن‌ها کار می‌کنم",
       stackSubtitle:
@@ -190,10 +193,10 @@ export const dictionary = {
       factsLabel: "خلاصه سریع",
       facts: [
         { label: "تجربه", value: "۶ سال" },
+        { label: "محصول منتشرشده", value: "۲ محصول" },
         { label: "فروشگاه آنلاین", value: "۶ پروژه" },
         { label: "تمرکز", value: "CMS و فروشگاه" },
         { label: "محل", value: "قائم‌شهر، ایران" },
-        { label: "نوع کار", value: "آماده ریموت" },
       ],
       finalTitle: "بیایید بک‌اندی بسازیم که دوام بیاورد",
       finalSubtitle:
@@ -212,13 +215,15 @@ export const dictionary = {
       whoUsesIt: "چه کسی و چرا استفاده می‌کند",
       backToWork: "بازگشت به خانه",
       sampleBadge: "پیش‌نویس",
+      published: "منتشرشده",
       todoNote: "جزئیات پروژه.",
       links: {
         figma: "فایل فیگما",
-        demo: "دموی زنده",
+        demo: "مشاهده سایت",
         repo: "مخزن کد",
       },
       kinds: {
+        product: "محصول زنده",
         laravel: "Laravel",
         php: "PHP",
         commercial: "تجاری",
@@ -233,6 +238,7 @@ export const dictionary = {
       availabilityBody:
         "در حال حاضر آماده پذیرش پروژه‌های فریلنسری Laravel/PHP و همکاری تمام‌وقت ریموت بک‌اند هستم.",
       experienceTitle: "سابقه کاری",
+      productsTitle: "محصولاتی که ساخته‌ام",
       educationTitle: "تحصیلات",
       coursesTitle: "دوره‌های گذرانده‌شده",
     },

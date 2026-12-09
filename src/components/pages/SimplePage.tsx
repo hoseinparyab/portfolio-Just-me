@@ -101,8 +101,8 @@ export function SimplePage({ locale }: SimplePageProps) {
         </p>
         <p style={{ color: "var(--ink-muted)" }}>
           {locale === "fa"
-            ? "ساخت سیستم‌های مدیریت محتوا و فروشگاه‌های آنلاین با Laravel، PHP و MySQL."
-            : "Built CMS platforms and online stores with Laravel, PHP and MySQL."}
+            ? "ساخت سیستم‌های مدیریت محتوا و فروشگاه‌های آنلاین با Laravel، PHP و MySQL؛ توسعه و انتشار دو محصول زنده: دسترسا و پرفکت آیکون."
+            : "Built CMS platforms and online stores with Laravel, PHP and MySQL; independently built and shipped two live products: Dastresa and Perfect Icon."}
         </p>
       </section>
 

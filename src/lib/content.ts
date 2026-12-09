@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
 
-export type CaseStudyKind = "laravel" | "php" | "commercial";
+export type CaseStudyKind = "product" | "laravel" | "php" | "commercial";
 
 export type CaseStudy = {
   slug: string;
@@ -36,6 +36,17 @@ export type CaseStudyWithBody = CaseStudy & {
 const CONTENT_ROOT = path.join(process.cwd(), "content");
 const WORK_DIR = path.join(CONTENT_ROOT, "work");
 
+/**
+ * Case-study bodies can carry an English section and a Persian section,
+ * separated by this marker. The marker is stripped before MDX rendering.
+ */
+const FA_BODY_MARKER = "<!-- fa -->";
+
+export function bodyForLocale(content: string, locale: "en" | "fa"): string {
+  const [en, fa] = content.split(FA_BODY_MARKER);
+  return locale === "fa" && fa ? fa : (en ?? "");
+}
+
 export function getAllCaseStudies(): CaseStudy[] {
   if (!fs.existsSync(WORK_DIR)) return [];
   const files = fs.readdirSync(WORK_DIR).filter((f) => f.endsWith(".mdx"));
@@ -48,7 +59,7 @@ export function getAllCaseStudies(): CaseStudy[] {
       slug,
       title: String(data.title ?? slug),
       titleFa: data.titleFa ? String(data.titleFa) : undefined,
-      kind: (data.kind as CaseStudyKind) ?? "design",
+      kind: (data.kind as CaseStudyKind) ?? "commercial",
       role: String(data.role ?? ""),
       roleFa: data.roleFa ? String(data.roleFa) : undefined,
       year: Number(data.year ?? 2025),
@@ -66,13 +77,19 @@ export function getAllCaseStudies(): CaseStudy[] {
     };
   });
 
-  // Keep a stable order: Laravel -> PHP -> commercial
+  // Keep a stable order: live products -> Laravel -> PHP -> commercial
   const order: Record<CaseStudyKind, number> = {
-    laravel: 0,
-    php: 1,
-    commercial: 2,
+    product: 0,
+    laravel: 1,
+    php: 2,
+    commercial: 3,
   };
-  return items.sort((a, b) => order[a.kind] - order[b.kind]);
+  return items.sort(
+    (a, b) =>
+      order[a.kind] - order[b.kind] ||
+      b.year - a.year ||
+      a.slug.localeCompare(b.slug),
+  );
 }
 
 export function getCaseStudyBySlug(slug: string): CaseStudyWithBody | null {

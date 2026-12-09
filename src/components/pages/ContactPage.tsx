@@ -12,11 +12,42 @@ interface ContactPageProps {
 export function ContactPage({ locale }: ContactPageProps) {
   const t = dictionary[locale];
   const [submitted, setSubmitted] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setSubmitted(true);
-    playSound("pop");
+    setSending(true);
+    setError(null);
+
+    const formData = new FormData(e.currentTarget);
+    const payload = {
+      name: String(formData.get("name") || ""),
+      email: String(formData.get("email") || ""),
+      message: String(formData.get("message") || ""),
+      locale,
+    };
+
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      if (!res.ok) {
+        throw new Error("Request failed");
+      }
+      setSubmitted(true);
+      playSound("pop");
+    } catch {
+      setError(
+        locale === "fa"
+          ? "ارسال پیام با خطا مواجه شد. لطفاً از طریق ایمیل پیام دهید."
+          : "Could not send message. Please reach out directly by email."
+      );
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
@@ -106,10 +137,22 @@ export function ContactPage({ locale }: ContactPageProps) {
             />
           </label>
 
+          {error && (
+            <p role="alert" style={{ color: "var(--brand)", fontSize: "var(--text-sm)" }}>
+              {error}
+            </p>
+          )}
+
           <div>
-            <button type="submit" className="btn btn-primary">
+            <button type="submit" className="btn btn-primary" disabled={sending}>
               <Send size={15} aria-hidden="true" />
-              <span>{t.contact.send}</span>
+              <span>
+                {sending
+                  ? locale === "fa"
+                    ? "در حال ارسال..."
+                    : "Sending..."
+                  : t.contact.send}
+              </span>
             </button>
           </div>
         </form>

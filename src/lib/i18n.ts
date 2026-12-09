@@ -126,9 +126,9 @@ export const dictionary = {
       email: "Email address",
       message: "How can I help?",
       send: "Send message",
-      sentTitle: "Message drafted",
+      sentTitle: "Message sent",
       sentBody:
-        "This static form is a placeholder (TODO: wire to Formspree / Resend / API route). You can also reach me directly via email below.",
+        "Thanks for reaching out — your message has been saved. I'll reply by email soon.",
       directTitle: "Direct links",
       phone: "Phone",
       location: "Location",
@@ -258,9 +258,9 @@ export const dictionary = {
       email: "ایمیل",
       message: "چطور می‌توانم کمک کنم؟",
       send: "ارسال پیام",
-      sentTitle: "پیش‌نویس پیام آماده شد",
+      sentTitle: "پیام ارسال شد",
       sentBody:
-        "این فرم ایستا یک نمونه است (TODO: اتصال به Formspree / Resend / API). می‌توانید مستقیماً از طریق ایمیل زیر هم پیام دهید.",
+        "ممنون از پیام شما — پیامتان ثبت شد و به‌زودی از طریق ایمیل پاسخ می‌دهم.",
       directTitle: "راه‌های ارتباط مستقیم",
       phone: "تلفن",
       location: "موقعیت",

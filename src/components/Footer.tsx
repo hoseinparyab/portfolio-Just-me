@@ -26,7 +26,7 @@ export function Footer({ locale }: FooterProps) {
 
         <div className={styles.links}>
           <Link href={localePath(locale, "/simple")}>{t.footer.simpleLink}</Link>
-          <Link href="/dev/mark">/dev/mark</Link>
+          <Link href="/dev/logo">/dev/logo</Link>
         </div>
       </div>
     </footer>

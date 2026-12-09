@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, Mail } from "lucide-react";
 import { Boop } from "@/components/Boop";
-import { Mark } from "@/components/Mark";
+import { Wordmark } from "@/components/Wordmark";
 import { CodeWindow } from "@/components/CodeWindow";
 import { Reveal } from "@/components/Reveal";
 import { TechIcon, type TechKey } from "@/components/TechIcon";
@@ -186,20 +186,20 @@ export function HomePage({ locale }: HomePageProps) {
             </p>
           </div>
 
-          <aside className={styles.avatarWrap} aria-label="Personal monogram">
+          <aside className={styles.avatarWrap} aria-label="the paryab">
             <span className={`${styles.orbit} ${styles.orbitOne}`} aria-hidden="true" />
             <span className={`${styles.orbit} ${styles.orbitTwo}`} aria-hidden="true" />
             <div className={styles.avatarCard}>
               <div className={styles.avatarInner}>
-                <Boop rotation={-5} scale={1.08} y={-4} timing={280}>
-                  <Mark size={126} locale={locale} />
+                <Boop rotation={-3} scale={1.06} y={-3} timing={280}>
+                  <Wordmark locale={locale} className={styles.heroWordmark} />
                 </Boop>
               </div>
             </div>
             <span className={styles.avatarCaption}>
               {locale === "fa"
-                ? "ح | H · برای کشش کلیک کنید"
-                : "H | ح · click to squish"}
+                ? "حسین پاریاب · برای کشش کلیک کنید"
+                : "Hosein Paryab · click to squish"}
             </span>
           </aside>
         </div>

@@ -24,10 +24,56 @@
   color: var(--brand);
 }
 
+/* B — small raised italic "the" */
+.b {
+  gap: 0.22em;
+}
+
+.b .the {
+  align-self: flex-start;
+  font-family: var(--font-serif, Georgia, "Times New Roman", serif);
+  font-style: italic;
+  font-weight: 300;
+  font-size: 0.48em;
+  line-height: 1.1;
+  color: var(--ink);
+}
+
+/* C — monospace with a blinking cursor */
+.c {
+  gap: 0;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.cursor {
+  color: var(--brand);
+  animation: wordmark-blink 1.1s steps(1) infinite;
+}
+
+@keyframes wordmark-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* Persian brand name */
 .fa {
   gap: 0;
   font-family: var(--font-persian-heading);
   font-weight: 800;
   letter-spacing: -0.02em;
   color: var(--ink);
+}
+
+.fa:hover {
+  color: var(--ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor {
+    animation: none;
+  }
 }

@@ -90,6 +90,7 @@ export function Header({ locale }: HeaderProps) {
         <Link
           href={localePath(locale, "/")}
           className={styles.brand}
+          aria-label={locale === "fa" ? "حسین پاریاب، خانه" : "Hosein Paryab, home"}
           onClick={() => playSound("cut")}
         >
           <span className={styles.brandText}>

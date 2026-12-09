@@ -23,9 +23,9 @@ function getAudioContext(): AudioContext | null {
 
 export function isSoundEnabled(): boolean {
   try {
-    return window.localStorage.getItem(SOUND_STORAGE_KEY) === "true";
+    return window.localStorage.getItem(SOUND_STORAGE_KEY) !== "false";
   } catch {
-    return false;
+    return true;
   }
 }
 

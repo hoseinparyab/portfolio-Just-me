@@ -29,7 +29,7 @@ export function Header({ locale }: HeaderProps) {
   const switchHref = localePath(nextLocale, basePath);
 
   const [theme, setTheme] = useState<"light" | "dark">("dark");
-  const [sound, setSound] = useState(false);
+  const [sound, setSound] = useState(true);
   const [menuOpen, setMenuOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
   const [scrolled, setScrolled] = useState(false);

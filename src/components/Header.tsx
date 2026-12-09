@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Menu, Moon, Sun, Volume2, VolumeX, X } from "lucide-react";
-import { Wordmark } from "./Wordmark";
+import { Monogram } from "./Monogram";
 import { alternateLocale, dictionary, localePath, type Locale } from "@/lib/i18n";
 import { isSoundEnabled, playSound, setSoundEnabled } from "@/lib/sound";
 import styles from "./Header.module.css";
@@ -93,9 +93,10 @@ export function Header({ locale }: HeaderProps) {
           aria-label={locale === "fa" ? "حسین پاریاب، خانه" : "Hosein Paryab, home"}
           onClick={() => playSound("cut")}
         >
-          <span className={styles.brandText}>
-            <Wordmark locale={locale} />
+          <span className={styles.brandMark}>
+            <Monogram size={30} />
           </span>
+          <span className={styles.brandName}>{t.siteName}</span>
         </Link>
 
         <nav className={styles.nav} aria-label="Primary">

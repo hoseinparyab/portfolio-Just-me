@@ -29,7 +29,8 @@
 .brand {
   display: inline-flex;
   align-items: center;
-  font-size: 1.25rem;
+  gap: 0.6rem;
+  font-size: 1.125rem;
   font-weight: 800;
   letter-spacing: -0.03em;
   white-space: nowrap;
@@ -42,9 +43,31 @@
   color: var(--ink);
 }
 
-.brandText {
-  display: inline-flex;
-  align-items: baseline;
+.brandMark {
+  display: grid;
+  place-items: center;
+  animation: mark-wiggle 520ms var(--ease-spring) both;
+}
+
+.brandName {
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+.brand:hover .brandName {
+  color: var(--brand);
+}
+
+@keyframes mark-wiggle {
+  from {
+    opacity: 0;
+    transform: rotate(-8deg) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(0deg) scale(1);
+  }
 }
 
 @keyframes brand-scooch {

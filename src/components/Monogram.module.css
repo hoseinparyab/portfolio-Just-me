@@ -1,0 +1,14 @@
+.monogram {
+  display: block;
+  flex: none;
+}
+
+.tile {
+  fill: var(--surface-elevated);
+  stroke: var(--border);
+  stroke-width: 2;
+}
+
+.p {
+  stroke: var(--brand);
+}

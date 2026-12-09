@@ -15,7 +15,7 @@
 .scrolled {
   background-color: color-mix(in srgb, var(--bg) 88%, transparent);
   border-block-end-color: var(--border);
-  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.28);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22);
 }
 
 .inner {
@@ -36,7 +36,7 @@
   white-space: nowrap;
   text-decoration: none;
   color: var(--ink);
-  animation: brand-scooch 520ms var(--ease-spring) both;
+  animation: brand-scooch 640ms var(--ease-out) both;
 }
 
 .brand:hover {
@@ -46,7 +46,7 @@
 .brandMark {
   display: grid;
   place-items: center;
-  animation: mark-wiggle 520ms var(--ease-spring) both;
+  animation: mark-wiggle 640ms var(--ease-out) both;
 }
 
 .brandName {
@@ -62,7 +62,7 @@
 @keyframes mark-wiggle {
   from {
     opacity: 0;
-    transform: rotate(-8deg) scale(0.9);
+    transform: rotate(-4deg) scale(0.94);
   }
   to {
     opacity: 1;
@@ -73,7 +73,7 @@
 @keyframes brand-scooch {
   from {
     opacity: 0;
-    transform: translateX(-10px);
+    transform: translateX(-6px);
   }
   to {
     opacity: 1;
@@ -118,7 +118,7 @@
   background-color: var(--brand);
   transform: scaleX(0);
   transform-origin: left center;
-  transition: transform 320ms var(--ease-spring);
+  transition: transform 400ms var(--ease-out);
 }
 
 [dir="rtl"] .navLink::after {
@@ -189,7 +189,7 @@
     border-color var(--duration-fast) var(--ease-out),
     background-color var(--duration-fast) var(--ease-out),
     color var(--duration-fast) var(--ease-out),
-    transform 220ms var(--ease-spring);
+    transform 260ms var(--ease-out);
 }
 
 .iconBtn:hover {
@@ -200,7 +200,7 @@
 }
 
 .iconBtn:active {
-  transform: scale(0.92);
+  transform: scale(0.96);
 }
 
 .langBtn {
@@ -211,11 +211,11 @@
 }
 
 .themeBtn svg {
-  transition: transform 500ms var(--ease-spring);
+  transition: transform 420ms var(--ease-out);
 }
 
 .themeBtn:hover svg {
-  transform: rotate(24deg) scale(1.08);
+  transform: rotate(14deg) scale(1.04);
 }
 
 .menuBtn {
@@ -238,7 +238,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-card);
   box-shadow: var(--shadow-lg);
-  animation: rise-in 320ms var(--ease-out) both;
+  animation: rise-in 400ms var(--ease-out) both;
 }
 
 .mobileNav .navLink {

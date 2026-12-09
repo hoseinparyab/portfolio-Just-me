@@ -16,10 +16,10 @@ interface BoopProps {
  */
 export function Boop({
   children,
-  rotation = 6,
-  scale = 1.06,
-  y = -3,
-  timing = 220,
+  rotation = 4,
+  scale = 1.04,
+  y = -2,
+  timing = 360,
 }: BoopProps) {
   const [isBooped, setIsBooped] = useState(false);
 

@@ -194,7 +194,7 @@ export function HomePage({ locale }: HomePageProps) {
             <span className={`${styles.orbit} ${styles.orbitTwo}`} aria-hidden="true" />
             <div className={styles.avatarCard}>
               <div className={styles.avatarInner}>
-                <Boop rotation={-4} scale={1.08} y={-3} timing={280}>
+                <Boop rotation={-2} scale={1.04} y={-2} timing={320}>
                   <Monogram size={112} className={styles.heroMonogram} />
                 </Boop>
               </div>

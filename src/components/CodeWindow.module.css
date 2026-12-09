@@ -20,7 +20,7 @@
   box-shadow:
     var(--shadow-lg),
     0 0 80px color-mix(in srgb, var(--brand) 14%, transparent);
-  animation: window-float 9s ease-in-out infinite;
+  animation: window-float 11s ease-in-out infinite;
 }
 
 .bar {
@@ -182,7 +182,7 @@
     transform: translateY(0);
   }
   50% {
-    transform: translateY(-10px);
+    transform: translateY(-6px);
   }
 }
 

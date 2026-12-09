@@ -291,9 +291,6 @@ export function AdminPage({ locale, initialAuthenticated }: AdminPageProps) {
         <Link href={localePath(locale, "/simple")} className="chip">
           /simple
         </Link>
-        <Link href="/dev/logo" className="chip">
-          /dev/logo
-        </Link>
         <a
           href="/resume/Hoseinparyab.pdf"
           target="_blank"

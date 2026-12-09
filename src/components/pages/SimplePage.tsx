@@ -104,6 +104,13 @@ export function SimplePage({ locale }: SimplePageProps) {
             ? "ساخت سیستم‌های مدیریت محتوا و فروشگاه‌های آنلاین با Laravel، PHP و MySQL؛ توسعه و انتشار دو محصول زنده: دسترسا و پرفکت آیکون."
             : "Built CMS platforms and online stores with Laravel, PHP and MySQL; independently built and shipped two live products: Dastresa and Perfect Icon."}
         </p>
+        <p style={{ color: "var(--ink-muted)" }}>
+          {t.home.teamNote}{" "}
+          <a href={t.home.teamUrl} target="_blank" rel="noopener noreferrer">
+            {t.home.teamName} (najino.com)
+          </a>
+          .
+        </p>
       </section>
 
       <section style={{ display: "grid", gap: "var(--space-2)" }}>

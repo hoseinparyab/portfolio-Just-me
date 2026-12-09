@@ -201,6 +201,18 @@ export function AboutPage({ locale }: AboutPageProps) {
         <p style={{ color: "var(--ink-muted)", fontSize: "var(--text-sm)" }}>
           {experience.body}
         </p>
+        <p style={{ color: "var(--ink-muted)", fontSize: "var(--text-sm)" }}>
+          {t.home.teamNote}{" "}
+          <a
+            href={t.home.teamUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{ fontWeight: 650, color: "var(--brand)" }}
+          >
+            {t.home.teamName} (najino.com)
+          </a>
+          .
+        </p>
       </section>
 
       <section

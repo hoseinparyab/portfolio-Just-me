@@ -362,6 +362,18 @@ export function HomePage({ locale }: HomePageProps) {
                     <dd>{fact.value}</dd>
                   </div>
                 ))}
+                <div className={styles.factRow}>
+                  <dt>{t.home.teamLabel}</dt>
+                  <dd>
+                    <a
+                      href={t.home.teamUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {t.home.teamName}
+                    </a>
+                  </dd>
+                </div>
               </dl>
             </aside>
           </div>

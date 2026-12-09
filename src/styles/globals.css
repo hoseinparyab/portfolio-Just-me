@@ -30,16 +30,12 @@ body {
   margin: 0;
   background-color: var(--bg);
   background-image:
-    radial-gradient(
-      55rem 38rem at 88% -12%,
+    radial-gradient(55rem 38rem at 88% -12%,
       color-mix(in srgb, var(--brand) 13%, transparent),
-      transparent 62%
-    ),
-    radial-gradient(
-      46rem 34rem at -12% 108%,
+      transparent 62%),
+    radial-gradient(46rem 34rem at -12% 108%,
       color-mix(in srgb, var(--accent) 12%, transparent),
-      transparent 62%
-    );
+      transparent 62%);
   background-attachment: fixed;
   color: var(--ink);
   font-family: var(--font-sans);
@@ -262,15 +258,15 @@ video {
     0 4px 0 var(--btn-edge),
     0 10px 26px rgba(0, 0, 0, 0.32);
   transition:
-    transform 260ms var(--ease-out),
-    box-shadow 260ms var(--ease-out),
+    transform 320ms var(--ease-out),
+    box-shadow 320ms var(--ease-out),
     background-color var(--duration-fast) var(--ease-out),
     border-color var(--duration-fast) var(--ease-out),
     color var(--duration-fast) var(--ease-out);
 }
 
 .btn:hover {
-  transform: translateY(-1px);
+  transform: translateY(-2px);
   box-shadow:
     0 5px 0 var(--btn-edge),
     0 14px 30px rgba(0, 0, 0, 0.34);
@@ -280,16 +276,17 @@ video {
 
 .btn:active {
   transform: translateY(1px);
+  transition-duration: 120ms;
   box-shadow:
     0 2px 0 var(--btn-edge),
     0 6px 14px rgba(0, 0, 0, 0.28);
 }
 
 .btn svg {
-  transition: transform 320ms var(--ease-out);
+  transition: transform 380ms var(--ease-out);
 }
 
-.btn:hover > svg:last-child {
+.btn:hover>svg:last-child {
   transform: translateX(2px);
 }
 
@@ -327,11 +324,11 @@ video {
   transform: scaleX(-1);
 }
 
-[dir="rtl"] .btn:hover > svg:last-child {
+[dir="rtl"] .btn:hover>svg:last-child {
   transform: translateX(-2px);
 }
 
-[dir="rtl"] .btn:hover > svg.rtl-flip:last-child {
+[dir="rtl"] .btn:hover>svg.rtl-flip:last-child {
   transform: scaleX(-1) translateX(-2px);
 }
 
@@ -380,13 +377,11 @@ video {
 
 /* Gradient display text */
 .gradient-text {
-  background-image: linear-gradient(
-    100deg,
-    #ff4d42 0%,
-    var(--brand) 34%,
-    #ff7a2f 66%,
-    var(--highlight) 100%
-  );
+  background-image: linear-gradient(100deg,
+      #ff4d42 0%,
+      var(--brand) 34%,
+      #ff7a2f 66%,
+      var(--highlight) 100%);
   background-size: 220% 100%;
   -webkit-background-clip: text;
   background-clip: text;
@@ -398,10 +393,10 @@ video {
 /* Scroll reveal */
 .reveal {
   opacity: 0;
-  transform: translateY(14px);
+  transform: translateY(10px) scale(0.99);
   transition:
-    opacity 700ms var(--ease-out),
-    transform 820ms var(--ease-out);
+  opacity 850ms var(--ease-out),
+  transform 950ms var(--ease-out);
   will-change: opacity, transform;
 }
 
@@ -412,31 +407,37 @@ video {
 
 /* Shared playful keyframes */
 @keyframes float-gentle {
+
   0%,
   100% {
     transform: translateY(0) rotate(0deg);
   }
+
   50% {
     transform: translateY(-8px) rotate(1.5deg);
   }
 }
 
 @keyframes float-soft {
+
   0%,
   100% {
     transform: translateY(0);
   }
+
   50% {
     transform: translateY(-6px);
   }
 }
 
 @keyframes twinkle-soft {
+
   0%,
   100% {
     transform: scale(0.9) rotate(0deg);
     opacity: 0.55;
   }
+
   50% {
     transform: scale(1.06) rotate(8deg);
     opacity: 1;
@@ -448,6 +449,7 @@ video {
     opacity: 0;
     transform: translateY(16px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -455,32 +457,40 @@ video {
 }
 
 @keyframes gradient-pan {
+
   0%,
   100% {
     background-position: 0% 50%;
   }
+
   50% {
     background-position: 100% 50%;
   }
 }
 
 @keyframes wave-hand {
+
   0%,
   100% {
     transform: rotate(0deg);
   }
+
   15% {
     transform: rotate(16deg);
   }
+
   30% {
     transform: rotate(-8deg);
   }
+
   45% {
     transform: rotate(14deg);
   }
+
   60% {
     transform: rotate(-4deg);
   }
+
   75% {
     transform: rotate(8deg);
   }
@@ -490,9 +500,11 @@ video {
   0% {
     box-shadow: 0 0 0 0 color-mix(in srgb, var(--mint) 55%, transparent);
   }
+
   70% {
     box-shadow: 0 0 0 8px color-mix(in srgb, var(--mint) 0%, transparent);
   }
+
   100% {
     box-shadow: 0 0 0 0 color-mix(in srgb, var(--mint) 0%, transparent);
   }
@@ -506,6 +518,7 @@ video {
 
 /* Reduced motion safety net */
 @media (prefers-reduced-motion: reduce) {
+
   *,
   *::before,
   *::after {

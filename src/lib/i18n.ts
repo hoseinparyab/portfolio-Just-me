@@ -70,6 +70,10 @@ export const dictionary = {
         { label: "Focus", value: "CMS & e-commerce" },
         { label: "Based in", value: "Qaem Shahr, Iran" },
       ],
+      teamLabel: "Team I manage",
+      teamName: "Najino",
+      teamUrl: "https://najino.com/",
+      teamNote: "I also lead and manage our team projects at",
       finalTitle: "Let's build a back end that holds up",
       finalSubtitle:
         "Open to freelance Laravel/PHP projects and full-time remote back-end roles.",
@@ -198,6 +202,10 @@ export const dictionary = {
         { label: "تمرکز", value: "CMS و فروشگاه" },
         { label: "محل", value: "قائم‌شهر، ایران" },
       ],
+      teamLabel: "تیم تحت مدیریت",
+      teamName: "ناجینو (Najino)",
+      teamUrl: "https://najino.com/",
+      teamNote: "مدیریت و راهبری پروژه‌های تیمی در",
       finalTitle: "بیایید بک‌اندی بسازیم که دوام بیاورد",
       finalSubtitle:
         "آماده پروژه‌های فریلنسری Laravel/PHP و موقعیت‌های شغلی ریموت بک‌اند.",

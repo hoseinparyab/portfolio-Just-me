@@ -16,6 +16,8 @@
   box-shadow: 0 0 14px color-mix(in srgb, var(--brand) 55%, transparent);
   transform-origin: left center;
   transform: scaleX(var(--scroll-progress, 0));
+  transition: transform 160ms var(--ease-out);
+  will-change: transform;
 }
 
 [dir="rtl"] .bar {

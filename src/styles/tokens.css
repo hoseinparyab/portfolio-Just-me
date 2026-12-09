@@ -75,29 +75,29 @@
   --container-max: 68rem;
   --prose-max: 65ch;
 
-  /* Motion — calm, confident easing with a whisper of spring */
-  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  /* Motion — silky, fluid easing with a soft spring */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in-out: cubic-bezier(0.45, 0, 0.55, 1);
-  --ease-spring: cubic-bezier(0.34, 1.16, 0.64, 1);
-  --duration-fast: 200ms;
-  --duration-normal: 340ms;
-  --duration-slow: 600ms;
-  --duration-swap: 560ms;
+  --ease-spring: cubic-bezier(0.22, 1.12, 0.36, 1);
+  --duration-fast: 260ms;
+  --duration-normal: 440ms;
+  --duration-slow: 720ms;
+  --duration-swap: 600ms;
 }
 
 @supports (transition-timing-function: linear(0, 1)) {
   :root {
     --ease-spring: linear(
       0,
-      0.1087 8.7%,
-      0.4013 17.5%,
-      0.7231 26.4%,
-      0.9264 35.7%,
-      1.0309 45.9%,
-      1.0512 56.8%,
-      1.0339 68.4%,
-      1.0094 80.9%,
-      1.0004 94.2%,
+      0.08 8%,
+      0.32 16%,
+      0.64 25%,
+      0.88 35%,
+      1.01 46%,
+      1.035 56%,
+      1.022 68%,
+      1.006 81%,
+      1 94%,
       1
     );
   }

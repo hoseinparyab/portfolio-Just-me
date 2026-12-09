@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { getAllCaseStudies, getAllFieldNotes } from "@/lib/content";
+import { getAllCaseStudies } from "@/lib/content";
 import { dictionary, localePath, type Locale } from "@/lib/i18n";
 
 interface SimplePageProps {
@@ -9,7 +9,57 @@ interface SimplePageProps {
 export function SimplePage({ locale }: SimplePageProps) {
   const t = dictionary[locale];
   const caseStudies = getAllCaseStudies();
-  const notes = getAllFieldNotes(locale);
+
+  const skills =
+    locale === "fa"
+      ? [
+          "بک‌اند: PHP (شیءگرا و MVC)، Laravel، MySQL، Python",
+          "فرانت‌اند: HTML5، CSS3، JavaScript، jQuery، Bootstrap",
+          "مهندسی: کدنویسی تمیز، امنیت، بهینه‌سازی عملکرد، مقیاس‌پذیری",
+          "سیستم‌ها: سیستم‌های مدیریت محتوا (CMS) و فروشگاه‌های آنلاین",
+          "ابزارها: Git و GitHub، Laravel، مدیریت MySQL",
+        ]
+      : [
+          "Back-End: PHP (OOP & MVC), Laravel, MySQL, Python",
+          "Front-End: HTML5, CSS3, JavaScript, jQuery, Bootstrap",
+          "Engineering: clean code, security, performance optimization, scalability",
+          "Systems: content-management systems (CMS) and e-commerce platforms",
+          "Tooling: Git & GitHub, Laravel, MySQL administration",
+        ];
+
+  const courses =
+    locale === "fa"
+      ? [
+          "مسترکلاس توسعه وب — آکادمی یادیفای",
+          "دوره متخصص Laravel — آکادمی سون لرن",
+          "دوره جامع Laravel — آکادمی تاپ لرن",
+          "دوره جامع PHP — آکادمی تاپ لرن",
+        ]
+      : [
+          "Web Development Masterclass — Yadify Academy",
+          "Laravel Specialist — Sonlearn",
+          "Comprehensive Laravel — Toplearn",
+          "Comprehensive PHP — Toplearn",
+        ];
+
+  const labels =
+    locale === "fa"
+      ? {
+          email: "ایمیل",
+          phone: "تلفن",
+          location: "موقعیت",
+          github: "گیت‌هاب",
+          linkedin: "لینکدین",
+          resume: "رزومه PDF",
+        }
+      : {
+          email: "Email",
+          phone: "Phone",
+          location: "Location",
+          github: "GitHub",
+          linkedin: "LinkedIn",
+          resume: "Resume PDF",
+        };
 
   return (
     <article
@@ -36,23 +86,42 @@ export function SimplePage({ locale }: SimplePageProps) {
       <section style={{ display: "grid", gap: "var(--space-2)" }}>
         <h2 style={{ fontSize: "var(--text-lg)" }}>{t.about.skillsTitle}</h2>
         <ul style={{ paddingInlineStart: "1.25rem", margin: 0, display: "grid", gap: "0.4rem" }}>
-          <li>UI/UX Design: Product interfaces, Figma component systems, user flows</li>
-          <li>Front-End: React, Next.js (App Router), TypeScript, CSS logical properties, Persian RTL, HTML5/CSS3/Bootstrap</li>
-          <li>Back-End &amp; Full-Stack Background (6 yrs): PHP, Laravel, MySQL, Python, CMS &amp; e-commerce systems</li>
-          <li>Accessibility &amp; Performance: WCAG 2.2 AA, keyboard navigation, semantic HTML</li>
-          <li>Video &amp; Motion: Video editing, motion graphics, Persian subtitling</li>
+          {skills.map((skill) => (
+            <li key={skill}>{skill}</li>
+          ))}
         </ul>
       </section>
 
       <section style={{ display: "grid", gap: "var(--space-2)" }}>
-        <h2 style={{ fontSize: "var(--text-lg)" }}>
-          {locale === "fa" ? "تحصیلات" : "Education"}
-        </h2>
+        <h2 style={{ fontSize: "var(--text-lg)" }}>{t.about.experienceTitle}</h2>
         <p>
           {locale === "fa"
-            ? "کارشناسی مهندسی تکنولوژی نرم‌افزار کامپیوتر — دانشکده فنی امام محمد باقر، ساری (۱۳۹۸–۱۴۰۳)"
-            : "B.Sc. in Computer Software Engineering Technology — Imam Mohammad Bagher Technical College, Sari (2019–2025)"}
+            ? "برنامه‌نویس بک‌اند فریلنس — قائم‌شهر، مازندران · بیش از ۶ سال"
+            : "Freelance Back-End Developer — Qaem Shahr, Mazandaran · 6+ years"}
         </p>
+        <p style={{ color: "var(--ink-muted)" }}>
+          {locale === "fa"
+            ? "ساخت سیستم‌های مدیریت محتوا و فروشگاه‌های آنلاین با Laravel، PHP و MySQL."
+            : "Built CMS platforms and online stores with Laravel, PHP and MySQL."}
+        </p>
+      </section>
+
+      <section style={{ display: "grid", gap: "var(--space-2)" }}>
+        <h2 style={{ fontSize: "var(--text-lg)" }}>{t.about.educationTitle}</h2>
+        <p>
+          {locale === "fa"
+            ? "کارشناسی مهندسی تکنولوژی نرم‌افزار کامپیوتر — دانشکده فنی امام محمد باقر، ساری (۱۳۹۸–۱۴۰۳) · معدل ۱۶ از ۲۰"
+            : "B.Sc. in Computer Software Engineering Technology — Imam Mohammad Bagher Technical College, Sari (2019–2025) · GPA 16/20"}
+        </p>
+      </section>
+
+      <section style={{ display: "grid", gap: "var(--space-2)" }}>
+        <h2 style={{ fontSize: "var(--text-lg)" }}>{t.about.coursesTitle}</h2>
+        <ul style={{ paddingInlineStart: "1.25rem", margin: 0, display: "grid", gap: "0.4rem" }}>
+          {courses.map((course) => (
+            <li key={course}>{course}</li>
+          ))}
+        </ul>
       </section>
 
       <section style={{ display: "grid", gap: "var(--space-2)" }}>
@@ -75,40 +144,32 @@ export function SimplePage({ locale }: SimplePageProps) {
       </section>
 
       <section style={{ display: "grid", gap: "var(--space-2)" }}>
-        <h2 style={{ fontSize: "var(--text-lg)" }}>{t.notes.title}</h2>
-        <ul style={{ paddingInlineStart: "1.25rem", margin: 0, display: "grid", gap: "0.5rem" }}>
-          {notes.map((n) => (
-            <li key={n.slug}>
-              <Link href={localePath(locale, `/notes/${n.slug}`)}>{n.title}</Link>{" "}
-              <span style={{ color: "var(--ink-muted)", fontSize: "var(--text-xs)" }}>
-                ({n.date})
-              </span>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section style={{ display: "grid", gap: "var(--space-2)" }}>
         <h2 style={{ fontSize: "var(--text-lg)" }}>{t.contact.directTitle}</h2>
         <ul style={{ paddingInlineStart: "1.25rem", margin: 0, display: "grid", gap: "0.4rem" }}>
           <li>
-            Email:{" "}
+            {labels.email}:{" "}
             <a href="mailto:hoseinparyab1@gmail.com">hoseinparyab1@gmail.com</a>
           </li>
           <li>
-            GitHub:{" "}
+            {labels.phone}: <a href="tel:+989022765604" dir="ltr">+98 902 276 5604</a>
+          </li>
+          <li>
+            {labels.location}: {t.contact.locationValue}
+          </li>
+          <li>
+            {labels.github}:{" "}
             <a href="https://github.com/hoseinparyab" target="_blank" rel="noopener noreferrer">
               github.com/hoseinparyab
             </a>
           </li>
           <li>
-            LinkedIn:{" "}
+            {labels.linkedin}:{" "}
             <a href="https://www.linkedin.com/in/hosein-paryab" target="_blank" rel="noopener noreferrer">
               linkedin.com/in/hosein-paryab
             </a>
           </li>
           <li>
-            Resume PDF:{" "}
+            {labels.resume}:{" "}
             <a href="/resume/Hoseinparyab.pdf" target="_blank" rel="noopener noreferrer">
               Hoseinparyab.pdf
             </a>

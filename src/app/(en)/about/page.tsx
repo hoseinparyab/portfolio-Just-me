@@ -5,7 +5,8 @@ export const metadata = buildPageMetadata({
   locale: "en",
   path: "/about",
   title: "About — Hosein Paryab",
-  description: "Bio, skills, and availability of Hosein Paryab.",
+  description:
+    "Back-end developer profile: PHP, Laravel, MySQL, education, courses, and availability.",
 });
 
 export default function EnAboutPage() {

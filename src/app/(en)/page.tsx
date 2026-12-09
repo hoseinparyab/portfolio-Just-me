@@ -4,9 +4,9 @@ import { buildPageMetadata } from "@/lib/metadata";
 export const metadata = buildPageMetadata({
   locale: "en",
   path: "/",
-  title: "Hosein Paryab — UI/UX Designer & Front-End Developer",
+  title: "Hosein Paryab — Back-End Developer (Laravel / PHP / MySQL)",
   description:
-    "Personal portfolio of Hosein Paryab: product interface design, React/Next.js front-end engineering, Persian RTL craft, and video editing.",
+    "Portfolio of Hosein Paryab, a back-end developer with 6 years of experience building CMS platforms and online stores with Laravel, PHP and MySQL.",
 });
 
 export default function EnHomePage() {

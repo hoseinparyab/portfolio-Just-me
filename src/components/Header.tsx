@@ -75,8 +75,6 @@ export function Header({ locale }: HeaderProps) {
 
   const navItems = [
     { href: localePath(locale, "/#work"), label: t.nav.work, match: "/work" },
-    { href: localePath(locale, "/notes"), label: t.nav.notes, match: "/notes" },
-    { href: localePath(locale, "/showreel"), label: t.nav.showreel, match: "/showreel" },
     { href: localePath(locale, "/about"), label: t.nav.about, match: "/about" },
     { href: localePath(locale, "/contact"), label: t.nav.contact, match: "/contact" },
   ];

@@ -17,7 +17,7 @@ export async function generateMetadata({
     locale: "en",
     path: `/work/${slug}`,
     title: cs ? `${cs.title} — Hosein Paryab` : "Case Study — Hosein Paryab",
-    description: cs?.summary ?? "UI/UX & Front-End Case Study",
+    description: cs?.summary ?? "Laravel / PHP Back-End Case Study",
   });
 }
 

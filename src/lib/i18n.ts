@@ -15,12 +15,10 @@ export function alternateLocale(locale: Locale): Locale {
 export const dictionary = {
   en: {
     siteName: "Hosein Paryab",
-    siteRole: "UI/UX Designer & Front-End Developer",
+    siteRole: "Back-End Developer · PHP / Laravel / MySQL",
     skipToContent: "Skip to content",
     nav: {
       work: "Work",
-      notes: "Field Notes",
-      showreel: "Showreel",
       about: "About",
       contact: "Contact",
       simple: "Simple",
@@ -39,43 +37,42 @@ export const dictionary = {
       timecode: "00:00:00",
       greeting: "Hi, I'm Hosein Paryab",
       headline:
-        "UI/UX designer and front-end developer. I design and ship product interfaces with React and Next.js, including Persian RTL.",
+        "Back-end developer with 6 years of experience building content-management systems and online stores with PHP, Laravel and MySQL — plus the front-end skills to ship the whole page.",
       subline:
-        "I also edit video and study sociology — so I care about pacing, clarity, and how real people actually use what we build.",
+        "I care about clean code, security, performance and systems that scale. Based in Qaem Shahr, Iran; open to remote work.",
       ctaWork: "View work",
       ctaContact: "Contact",
-      availability: "Available for freelance & remote/relocation roles",
+      availability: "Open to freelance and remote back-end roles",
     },
     home: {
       featuredTitle: "Selected Work",
       featuredSubtitle:
-        "Three case studies spanning pure interface design, design-to-code, and commercial product work.",
+        "Laravel and PHP platforms for e-commerce, content and client products.",
       timecodeWork: "00:00:18",
-      rtlDemoTitle: "RTL as a Craft",
-      rtlDemoSubtitle:
-        "Right-to-left isn't just flipping text alignment. Arrows, timelines, and reading rhythm all mirror. Try toggling this mini player.",
-      timecodeRtl: "00:00:42",
-      showreelTitle: "Showreel & Motion",
-      showreelSubtitle:
-        "Editing, motion graphics, and Persian subtitles — pacing stories frame by frame.",
-      showreelCta: "Watch full showreel",
-      timecodeReel: "00:01:05",
-      notesTitle: "Field Notes",
-      notesSubtitle:
-        "Short sociological observations on how people scan, hesitate, and remember interfaces.",
-      notesCta: "Read all field notes",
-      timecodeNotes: "00:01:28",
+      stackTitle: "Tools I work with",
+      stackSubtitle:
+        "A back-end-first stack, with enough front-end range to ship the interface as well.",
+      timecodeStack: "00:00:42",
+      experienceTitle: "Experience & Education",
+      experienceSubtitle:
+        "Six years of hands-on back-end work, grounded in a software engineering degree and focused courses.",
+      timecodeExperience: "00:01:05",
       aboutTitle: "A bit about me",
       aboutBody:
-        "I sit at the intersection of interface design, front-end engineering, and video editing. Studying sociology trained me to watch what users actually do rather than what a spec assumes. I work independently and occasionally collaborate with a small creative team.",
+        "I've spent six years building CMS platforms and online stores with PHP, Laravel and MySQL. I like clean, secure code and systems that stay fast as they grow — and I'm comfortable in the front end with HTML5, CSS3, JavaScript and Bootstrap.",
       aboutCta: "More about me & skills",
       timecodeAbout: "00:01:50",
-      teamLabel: "Collaborations",
-      teamNote:
-        "I also collaborate on select multimedia projects with my team (symbolized by our hoopoe mark).",
-      finalTitle: "Let's build something clear and thoughtful",
+      factsLabel: "Quick facts",
+      facts: [
+        { label: "Experience", value: "6 years" },
+        { label: "Online stores", value: "6 shipped" },
+        { label: "Focus", value: "CMS & e-commerce" },
+        { label: "Based in", value: "Qaem Shahr, Iran" },
+        { label: "Work mode", value: "Remote-friendly" },
+      ],
+      finalTitle: "Let's build a back end that holds up",
       finalSubtitle:
-        "Open to freelance product design/front-end engagements and international remote or relocation roles.",
+        "Open to freelance Laravel/PHP projects and full-time remote back-end roles.",
       timecodeEnd: "00:02:14",
       github: "GitHub",
       linkedin: "LinkedIn",
@@ -89,48 +86,35 @@ export const dictionary = {
       result: "Result",
       whoUsesIt: "Who uses this & why",
       backToWork: "Back to home",
-      sampleBadge: "Sample / Draft",
-      todoNote: "TODO: Replace with final project metrics and assets.",
+      sampleBadge: "Draft",
+      todoNote: "Project details.",
       links: {
         figma: "Figma file",
         demo: "Live demo",
         repo: "Source repo",
       },
       kinds: {
-        design: "Design",
-        "design-code": "Design + Code",
+        laravel: "Laravel",
+        php: "PHP",
         commercial: "Commercial",
       },
-    },
-    notes: {
-      title: "Field Notes",
-      subtitle:
-        "Short, first-person observations about how people actually use interfaces.",
-      readMore: "Read note",
-      backToNotes: "All field notes",
-      sampleBadge: "Sample",
-    },
-    showreel: {
-      title: "Showreel",
-      subtitle:
-        "Video editing, motion graphics, and Persian subtitling. Hover or move across cards to scrub a preview.",
-      captionsLabel: "Captions included",
-      duration: "Duration",
-      todoVideo: "TODO: Replace placeholder reel with final self-hosted MP4/WebM & VTT captions.",
     },
     about: {
       title: "About Hosein Paryab",
       intro:
-        "I'm a UI/UX designer and front-end developer from Iran, with a background in video editing and a strong interest in sociology.",
-      skillsTitle: "Core Craft",
+        "I'm a back-end developer from Qaem Shahr, Iran, with six years of experience building content-management systems and online stores with PHP, Laravel and MySQL.",
+      skillsTitle: "Core Skills",
       availabilityTitle: "Availability",
       availabilityBody:
-        "Currently open to freelance product & front-end work, as well as full-time remote or relocation opportunities abroad.",
+        "Currently open to freelance Laravel/PHP projects and full-time remote back-end roles.",
+      experienceTitle: "Experience",
+      educationTitle: "Education",
+      coursesTitle: "Courses",
     },
     contact: {
       title: "Contact",
       subtitle:
-        "Have a product problem to solve, or hiring for a UI/UX & front-end role? Send a note.",
+        "Have a Laravel/PHP back-end project, or hiring for a back-end role? Send a note.",
       name: "Your name",
       email: "Email address",
       message: "How can I help?",
@@ -139,9 +123,12 @@ export const dictionary = {
       sentBody:
         "This static form is a placeholder (TODO: wire to Formspree / Resend / API route). You can also reach me directly via email below.",
       directTitle: "Direct links",
+      phone: "Phone",
+      location: "Location",
+      locationValue: "Qaem Shahr, Mazandaran, Iran",
     },
     simple: {
-      title: "Hosein Paryab — Plain Summary",
+      title: "Hosein Paryab — Back-End Developer",
       subtitle: "Fast, text-first overview for recruiters and hiring managers.",
       backToFull: "View full interactive portfolio",
     },
@@ -153,12 +140,10 @@ export const dictionary = {
   },
   fa: {
     siteName: "حسین پاریاب",
-    siteRole: "طراح UI/UX و توسعه‌دهنده فرانت‌اند",
+    siteRole: "برنامه‌نویس بک‌اند · PHP / Laravel / MySQL",
     skipToContent: "رفتن به محتوای اصلی",
     nav: {
       work: "نمونه‌کارها",
-      notes: "یادداشت‌های میدانی",
-      showreel: "شوریل",
       about: "درباره من",
       contact: "تماس",
       simple: "نسخه ساده",
@@ -177,43 +162,42 @@ export const dictionary = {
       timecode: "00:00:00",
       greeting: "سلام، من حسین پاریاب هستم",
       headline:
-        "طراح UI/UX و توسعه‌دهنده فرانت‌اند. رابط‌های محصول را با React و Next.js طراحی و پیاده‌سازی می‌کنم، از جمله رابط‌های راست‌به‌چپ فارسی.",
+        "برنامه‌نویس بک‌اند با ۶ سال تجربه در ساخت سیستم‌های مدیریت محتوا و فروشگاه‌های آنلاین با PHP، Laravel و MySQL — همراه با مهارت فرانت‌اند برای تکمیل صفحه.",
       subline:
-        "تدوین ویدیو هم انجام می‌دهم و به جامعه‌شناسی علاقه‌مندم؛ برای همین ریتم، وضوح و رفتار واقعی کاربر برایم مهم است.",
+        "کدنویسی تمیز، امنیت، بهینه‌سازی عملکرد و مقیاس‌پذیری برایم مهم است. ساکن قائم‌شهر، مازندران؛ آماده همکاری ریموت.",
       ctaWork: "مشاهده کارها",
       ctaContact: "تماس با من",
-      availability: "آماده همکاری فریلنسری، ریموت یا مهاجرت کاری",
+      availability: "آماده همکاری فریلنسری و موقعیت‌های ریموت بک‌اند",
     },
     home: {
       featuredTitle: "کارهای برگزیده",
       featuredSubtitle:
-        "سه مطالعه موردی شامل طراحی رابط، طراحی تا کد، و یک پروژه تجاری واقعی.",
+        "پلتفرم‌های Laravel و PHP برای فروشگاه، محتوا و محصولات کارفرما.",
       timecodeWork: "00:00:18",
-      rtlDemoTitle: "راست‌به‌چپ به عنوان یک مهارت",
-      rtlDemoSubtitle:
-        "RTL فقط چپ‌چین و راست‌چین کردن متن نیست. فلش‌ها، تایم‌لاین و ریتم خواندن هم باید آینه شوند. این دموی کوچک را امتحان کنید.",
-      timecodeRtl: "00:00:42",
-      showreelTitle: "شوریل و موشن",
-      showreelSubtitle:
-        "تدوین، موشن‌گرافیک و زیرنویس فارسی — روایت داستان فریم‌به‌فریم.",
-      showreelCta: "مشاهده شوریل کامل",
-      timecodeReel: "00:01:05",
-      notesTitle: "یادداشت‌های میدانی",
-      notesSubtitle:
-        "مشاهدات کوتاه جامعه‌شناختی درباره اینکه آدم‌ها چطور اسکن می‌کنند، مکث می‌کنند و رابط‌ها را به خاطر می‌سپارند.",
-      notesCta: "همه یادداشت‌ها",
-      timecodeNotes: "00:01:28",
+      stackTitle: "ابزارهایی که با آن‌ها کار می‌کنم",
+      stackSubtitle:
+        "یک استک بک‌اند‌محور، با مهارت کافی در فرانت‌اند برای تحویل کامل رابط.",
+      timecodeStack: "00:00:42",
+      experienceTitle: "سابقه کاری و تحصیلات",
+      experienceSubtitle:
+        "شش سال کار عملی بک‌اند، بر پایه مدرک مهندسی نرم‌افزار و دوره‌های تخصصی.",
+      timecodeExperience: "00:01:05",
       aboutTitle: "کمی درباره من",
       aboutBody:
-        "کار من در نقطه تلاقی طراحی رابط، مهندسی فرانت‌اند و تدوین ویدیو است. جامعه‌شناسی به من یاد داد به جای حدس زدن، رفتار واقعی کاربر را ببینم. به صورت مستقل کار می‌کنم و گاهی با یک تیم کوچک خلاق همکاری دارم.",
+        "شش سال است که سیستم‌های مدیریت محتوا و فروشگاه‌های آنلاین را با PHP، Laravel و MySQL می‌سازم. کدنویسی تمیز و امن و سیستمی که با رشد کسب‌وکار سریع بماند برایم مهم است — و در فرانت‌اند هم با HTML5، CSS3، JavaScript و Bootstrap راحت کار می‌کنم.",
       aboutCta: "بیشتر درباره من و مهارت‌ها",
       timecodeAbout: "00:01:50",
-      teamLabel: "همکاری تیمی",
-      teamNote:
-        "در برخی پروژه‌های چندرسانه‌ای با تیم خودمان هم همکاری می‌کنم (با نشان هدهد تیم).",
-      finalTitle: "بیایید چیزی شفاف و خوش‌ساخت بسازیم",
+      factsLabel: "خلاصه سریع",
+      facts: [
+        { label: "تجربه", value: "۶ سال" },
+        { label: "فروشگاه آنلاین", value: "۶ پروژه" },
+        { label: "تمرکز", value: "CMS و فروشگاه" },
+        { label: "محل", value: "قائم‌شهر، ایران" },
+        { label: "نوع کار", value: "آماده ریموت" },
+      ],
+      finalTitle: "بیایید بک‌اندی بسازیم که دوام بیاورد",
       finalSubtitle:
-        "آماده پروژه‌های فریلنسری طراحی محصول و فرانت‌اند و همچنین موقعیت‌های شغلی ریموت یا بین‌المللی.",
+        "آماده پروژه‌های فریلنسری Laravel/PHP و موقعیت‌های شغلی ریموت بک‌اند.",
       timecodeEnd: "00:02:14",
       github: "گیت‌هاب",
       linkedin: "لینکدین",
@@ -227,48 +211,35 @@ export const dictionary = {
       result: "نتیجه",
       whoUsesIt: "چه کسی و چرا استفاده می‌کند",
       backToWork: "بازگشت به خانه",
-      sampleBadge: "نمونه / پیش‌نویس",
-      todoNote: "TODO: جایگزینی با متریک‌ها و تصاویر نهایی پروژه.",
+      sampleBadge: "پیش‌نویس",
+      todoNote: "جزئیات پروژه.",
       links: {
         figma: "فایل فیگما",
         demo: "دموی زنده",
         repo: "مخزن کد",
       },
       kinds: {
-        design: "طراحی",
-        "design-code": "طراحی + کد",
+        laravel: "Laravel",
+        php: "PHP",
         commercial: "تجاری",
       },
-    },
-    notes: {
-      title: "یادداشت‌های میدانی",
-      subtitle:
-        "مشاهدات کوتاه اول‌شخص درباره اینکه آدم‌ها چطور از رابط‌های کاربری استفاده می‌کنند.",
-      readMore: "خواندن یادداشت",
-      backToNotes: "همه یادداشت‌ها",
-      sampleBadge: "نمونه",
-    },
-    showreel: {
-      title: "شوریل",
-      subtitle:
-        "تدوین ویدیو، موشن‌گرافیک و زیرنویس فارسی. نشانگر را روی کارت‌ها حرکت دهید تا پیش‌نمایش اسکرول شود.",
-      captionsLabel: "دارای زیرنویس",
-      duration: "مدت",
-      todoVideo: "TODO: جایگزینی ویدیوی نمونه با فایل MP4/WebM و زیرنویس VTT نهایی.",
     },
     about: {
       title: "درباره حسین پاریاب",
       intro:
-        "طراح UI/UX و توسعه‌دهنده فرانت‌اند هستم؛ با سابقه تدوین ویدیو و علاقه جدی به جامعه‌شناسی.",
+        "برنامه‌نویس بک‌اند از قائم‌شهر، مازندران، با شش سال تجربه در ساخت سیستم‌های مدیریت محتوا و فروشگاه‌های آنلاین با PHP، Laravel و MySQL.",
       skillsTitle: "مهارت‌های اصلی",
       availabilityTitle: "وضعیت همکاری",
       availabilityBody:
-        "در حال حاضر آماده پذیرش پروژه‌های فریلنسری طراحی و فرانت‌اند و همچنین همکاری تمام‌وقت ریموت یا مهاجرت کاری هستم.",
+        "در حال حاضر آماده پذیرش پروژه‌های فریلنسری Laravel/PHP و همکاری تمام‌وقت ریموت بک‌اند هستم.",
+      experienceTitle: "سابقه کاری",
+      educationTitle: "تحصیلات",
+      coursesTitle: "دوره‌های گذرانده‌شده",
     },
     contact: {
       title: "تماس",
       subtitle:
-        "مسئله‌ای در محصول دارید یا به دنبال طراح UI/UX و توسعه‌دهنده فرانت‌اند هستید؟ پیام بفرستید.",
+        "پروژه بک‌اند Laravel/PHP دارید یا به دنبال برنامه‌نویس بک‌اند هستید؟ پیام بفرستید.",
       name: "نام شما",
       email: "ایمیل",
       message: "چطور می‌توانم کمک کنم؟",
@@ -277,9 +248,12 @@ export const dictionary = {
       sentBody:
         "این فرم ایستا یک نمونه است (TODO: اتصال به Formspree / Resend / API). می‌توانید مستقیماً از طریق ایمیل زیر هم پیام دهید.",
       directTitle: "راه‌های ارتباط مستقیم",
+      phone: "تلفن",
+      location: "موقعیت",
+      locationValue: "قائم‌شهر، مازندران، ایران",
     },
     simple: {
-      title: "حسین پاریاب — خلاصه متنی",
+      title: "حسین پاریاب — برنامه‌نویس بک‌اند",
       subtitle: "نمای سریع و متنی برای استخدام‌کنندگان و مدیران فنی.",
       backToFull: "مشاهده نسخه کامل تعاملی",
     },

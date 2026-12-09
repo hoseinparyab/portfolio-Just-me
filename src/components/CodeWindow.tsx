@@ -5,10 +5,9 @@ interface CodeWindowProps {
 }
 
 /**
- * Decorative code editor window used as the hero backdrop — replaces the
- * dotted rainbow with a playful "programming" motif: a tilted `portfolio.tsx`
- * window floating behind the monogram, with syntax-highlighted lines and a
- * blinking caret.
+ * Decorative code editor window used as the hero backdrop — a tilted
+ * `routes.php` window floating behind the monogram, with syntax-highlighted
+ * Laravel/PHP lines and a blinking caret.
  */
 export function CodeWindow({ className = "" }: CodeWindowProps) {
   return (
@@ -18,26 +17,30 @@ export function CodeWindow({ className = "" }: CodeWindowProps) {
           <span className={`${styles.dot} ${styles.dotRed}`} />
           <span className={`${styles.dot} ${styles.dotAmber}`} />
           <span className={`${styles.dot} ${styles.dotGreen}`} />
-          <span className={styles.file}>portfolio.tsx</span>
-          <span className={styles.badge}>TS</span>
+          <span className={styles.file}>routes.php</span>
+          <span className={styles.badge}>PHP</span>
         </div>
 
         <div className={styles.body}>
           <ol className={styles.code}>
             <li>
+              <span className={styles.kw}>{"<?php"}</span>
+            </li>
+            <li>
+              <span>&nbsp;</span>
+            </li>
+            <li>
               <span>
-                <span className={styles.kw}>const</span>{" "}
-                <span className={styles.name}>hosein</span>{" "}
-                <span className={styles.punc}>=</span>{" "}
-                <span className={styles.punc}>{"{"}</span>
+                <span className={styles.kw}>return</span>{" "}
+                <span className={styles.punc}>[</span>
               </span>
             </li>
             <li>
               <span>
                 {"  "}
-                <span className={styles.prop}>role</span>
-                <span className={styles.punc}>:</span>{" "}
-                <span className={styles.str}>&quot;UI/UX designer&quot;</span>
+                <span className={styles.prop}>{"'role'"}</span>{" "}
+                <span className={styles.punc}>{"=>"}</span>{" "}
+                <span className={styles.str}>{"'back-end developer'"}</span>
                 <span className={styles.punc}>,</span>
                 <span className={styles.caret} />
               </span>
@@ -45,70 +48,71 @@ export function CodeWindow({ className = "" }: CodeWindowProps) {
             <li>
               <span>
                 {"  "}
-                <span className={styles.prop}>stack</span>
-                <span className={styles.punc}>:</span>{" "}
+                <span className={styles.prop}>{"'stack'"}</span>{" "}
+                <span className={styles.punc}>{"=>"}</span>{" "}
                 <span className={styles.punc}>[</span>
-                <span className={styles.str}>&quot;React&quot;</span>
+                <span className={styles.str}>{"'PHP'"}</span>
                 <span className={styles.punc}>,</span>{" "}
-                <span className={styles.str}>&quot;Next.js&quot;</span>
+                <span className={styles.str}>{"'Laravel'"}</span>
                 <span className={styles.punc}>,</span>{" "}
-                <span className={styles.str}>&quot;CSS&quot;</span>
+                <span className={styles.str}>{"'MySQL'"}</span>
                 <span className={styles.punc}>],</span>
               </span>
             </li>
             <li>
               <span>
                 {"  "}
-                <span className={styles.prop}>focus</span>
-                <span className={styles.punc}>:</span>{" "}
-                <span className={styles.str}>&quot;bilingual RTL&quot;</span>
+                <span className={styles.prop}>{"'experience'"}</span>{" "}
+                <span className={styles.punc}>{"=>"}</span>{" "}
+                <span className={styles.str}>{"'6 years'"}</span>
                 <span className={styles.punc}>,</span>
               </span>
             </li>
             <li>
               <span>
                 {"  "}
-                <span className={styles.prop}>available</span>
-                <span className={styles.punc}>:</span>{" "}
+                <span className={styles.prop}>{"'available'"}</span>{" "}
+                <span className={styles.punc}>{"=>"}</span>{" "}
                 <span className={styles.kw}>true</span>
                 <span className={styles.punc}>,</span>
               </span>
             </li>
             <li>
-              <span className={styles.punc}>{"};"}</span>
+              <span className={styles.punc}>];</span>
             </li>
             <li>
               <span>&nbsp;</span>
             </li>
             <li>
               <span>
-                <span className={styles.comment}>// design → code → ship</span>
+                <span className={styles.comment}>
+                  {"// clean code → secure → ship"}
+                </span>
               </span>
             </li>
             <li>
               <span>
-                <span className={styles.kw}>const</span>{" "}
-                <span className={styles.fn}>build</span>{" "}
-                <span className={styles.punc}>=</span>{" "}
+                <span className={styles.fn}>Route</span>
+                <span className={styles.punc}>::</span>
+                <span className={styles.name}>get</span>
                 <span className={styles.punc}>(</span>
-                <span className={styles.nameAlt}>idea</span>
-                <span className={styles.punc}>)</span>{" "}
-                <span className={styles.punc}>=&gt;</span>{" "}
-                <span className={styles.fn}>ship</span>
-                <span className={styles.punc}>(</span>
-                <span className={styles.fn}>design</span>
-                <span className={styles.punc}>(</span>
-                <span className={styles.nameAlt}>idea</span>
-                <span className={styles.punc}>));</span>
+                <span className={styles.str}>{"'"}</span>
+                <span className={styles.str}>{"/"}</span>
+                <span className={styles.str}>{"'"}</span>
+                <span className={styles.punc}>{", fn () =>"}</span>{" "}
+                <span className={styles.fn}>Ship</span>
+                <span className={styles.punc}>::</span>
+                <span className={styles.name}>now</span>
+                <span className={styles.punc}>());</span>
               </span>
             </li>
           </ol>
         </div>
 
         <div className={styles.status}>
-          <span>TypeScript</span>
+          <span>PHP · Laravel</span>
           <span>UTF-8</span>
-          <span className={styles.statusLine}>Ln 9, Col 39</span>
+          <span className={styles.statusLine}>Ln 7, Col 31</span>
         </div>
       </figure>
     </div>

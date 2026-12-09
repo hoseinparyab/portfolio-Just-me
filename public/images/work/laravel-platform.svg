@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="800" y2="500" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1A0E12" />
+      <stop offset="1" stop-color="#2A1116" />
+    </linearGradient>
+    <linearGradient id="accent" x1="120" y1="120" x2="680" y2="400" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FF3B30" />
+      <stop offset="1" stop-color="#FF8A3C" />
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" rx="24" fill="url(#bg)" />
+  <circle cx="670" cy="90" r="150" fill="url(#accent)" fill-opacity="0.18" />
+  <circle cx="120" cy="440" r="180" fill="#7C7CFF" fill-opacity="0.12" />
+  <rect x="56" y="56" width="688" height="388" rx="20" fill="#150E12" stroke="#FF3B30" stroke-opacity="0.35" stroke-width="2" />
+  <circle cx="92" cy="92" r="7" fill="#FF3B30" />
+  <circle cx="116" cy="92" r="7" fill="#FFB020" />
+  <circle cx="140" cy="92" r="7" fill="#3DDC97" />
+  <rect x="176" y="84" width="170" height="16" rx="8" fill="#FF3B30" fill-opacity="0.22" />
+  <rect x="88" y="140" width="330" height="18" rx="9" fill="url(#accent)" />
+  <rect x="88" y="176" width="520" height="10" rx="5" fill="#FBF8FF" fill-opacity="0.16" />
+  <rect x="88" y="200" width="440" height="10" rx="5" fill="#FBF8FF" fill-opacity="0.12" />
+  <rect x="88" y="246" width="150" height="120" rx="14" fill="#FF3B30" fill-opacity="0.14" stroke="#FF3B30" stroke-opacity="0.3" />
+  <rect x="254" y="246" width="150" height="120" rx="14" fill="#FBF8FF" fill-opacity="0.06" stroke="#FBF8FF" stroke-opacity="0.12" />
+  <rect x="420" y="246" width="150" height="120" rx="14" fill="#FBF8FF" fill-opacity="0.06" stroke="#FBF8FF" stroke-opacity="0.12" />
+  <rect x="586" y="246" width="114" height="120" rx="14" fill="#7C7CFF" fill-opacity="0.14" stroke="#7C7CFF" stroke-opacity="0.3" />
+  <text x="88" y="412" fill="#FBF8FF" fill-opacity="0.62" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18">Laravel · PHP · MySQL</text>
+</svg>

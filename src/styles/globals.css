@@ -89,25 +89,6 @@ body::after {
   background: var(--brand);
 }
 
-/* Optional local Dana font (falls back cleanly to Vazirmatn if files aren't added yet) */
-@font-face {
-  font-family: "Dana";
-  src: local("Dana"), url("/fonts/Dana-VF.woff2") format("woff2"),
-    url("/fonts/Dana-Regular.woff2") format("woff2");
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Dana";
-  src: local("Dana Bold"), local("Dana-Bold"),
-    url("/fonts/Dana-Bold.woff2") format("woff2");
-  font-weight: 700 800;
-  font-style: normal;
-  font-display: swap;
-}
-
 :lang(fa) body,
 [dir="rtl"] body {
   font-family: var(--font-persian);

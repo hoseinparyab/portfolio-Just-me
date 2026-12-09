@@ -1,13 +1,10 @@
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Mail } from "lucide-react";
+import { ArrowRight, Mail } from "lucide-react";
 import { Boop } from "@/components/Boop";
-import { HoopoeBadge } from "@/components/HoopoeBadge";
 import { Mark } from "@/components/Mark";
 import { CodeWindow } from "@/components/CodeWindow";
 import { Reveal } from "@/components/Reveal";
-import { RtlDemo } from "@/components/RtlDemo";
-import { WideReelCard } from "@/components/WideReelCard";
-import { getAllCaseStudies, getAllFieldNotes } from "@/lib/content";
+import { getAllCaseStudies } from "@/lib/content";
 import { dictionary, localePath, type Locale } from "@/lib/i18n";
 import styles from "./HomePage.module.css";
 
@@ -32,7 +29,86 @@ function Star({ size = 18 }: { size?: number }) {
 export function HomePage({ locale }: HomePageProps) {
   const t = dictionary[locale];
   const caseStudies = getAllCaseStudies().slice(0, 3);
-  const notes = getAllFieldNotes(locale).slice(0, 3);
+
+  const stackGroups =
+    locale === "fa"
+      ? [
+          {
+            title: "بک‌اند",
+            items: ["PHP", "Laravel", "MySQL", "Python"],
+          },
+          {
+            title: "فرانت‌اند",
+            items: ["HTML5", "CSS3", "JavaScript", "jQuery", "Bootstrap"],
+          },
+          {
+            title: "مهندسی",
+            items: ["کدنویسی تمیز", "امنیت", "بهینه‌سازی عملکرد", "مقیاس‌پذیری"],
+          },
+        ]
+      : [
+          {
+            title: "Back-End",
+            items: ["PHP", "Laravel", "MySQL", "Python"],
+          },
+          {
+            title: "Front-End",
+            items: ["HTML5", "CSS3", "JavaScript", "jQuery", "Bootstrap"],
+          },
+          {
+            title: "Engineering",
+            items: ["Clean code", "Security", "Performance", "Scalability"],
+          },
+        ];
+
+  const experienceItems =
+    locale === "fa"
+      ? [
+          {
+            title: "برنامه‌نویس بک‌اند فریلنس",
+            org: "خوداشتغال · قائم‌شهر، مازندران",
+            period: "بیش از ۶ سال",
+            description:
+              "ساخت سیستم‌های مدیریت محتوا و فروشگاه‌های آنلاین با Laravel، PHP و MySQL برای کارفرمایان.",
+          },
+          {
+            title: "کارشناسی مهندسی تکنولوژی نرم‌افزار",
+            org: "دانشکده فنی امام محمد باقر، ساری",
+            period: "۱۳۹۸ – ۱۴۰۳",
+            description:
+              "معدل ۱۶ از ۲۰. پایه‌های مهندسی نرم‌افزار با تمرکز بر توسعه وب.",
+          },
+          {
+            title: "دوره‌های تخصصی",
+            org: "آکادمی یادیفای · سون لرن · تاپ لرن",
+            period: "دوره‌های تکمیلی",
+            description:
+              "مسترکلاس توسعه وب، دوره متخصص Laravel و دوره جامع Laravel و PHP.",
+          },
+        ]
+      : [
+          {
+            title: "Freelance Back-End Developer",
+            org: "Self-employed · Qaem Shahr, Mazandaran",
+            period: "6+ years",
+            description:
+              "Built CMS platforms and online stores with Laravel, PHP and MySQL for freelance clients.",
+          },
+          {
+            title: "B.Sc. Software Engineering Technology",
+            org: "Imam Mohammad Bagher Technical College, Sari",
+            period: "2019 – 2025",
+            description:
+              "GPA 16/20. Software engineering foundations with a focus on web development.",
+          },
+          {
+            title: "Selected Courses",
+            org: "Yadify Academy · Sonlearn · Toplearn",
+            period: "Continued training",
+            description:
+              "Web development masterclass, Laravel specialist, and comprehensive Laravel & PHP courses.",
+          },
+        ];
 
   return (
     <>
@@ -63,13 +139,16 @@ export function HomePage({ locale }: HomePageProps) {
             <h1 className={styles.headline}>
               {locale === "fa" ? (
                 <>
-                  رابط‌های <span className="gradient-text">دلپذیر</span> برای وب
-                  می‌سازم.
+                  بک‌اند{" "}
+                  <span className="gradient-text">
+                    سریع، امن و مقیاس‌پذیر
+                  </span>{" "}
+                  برای وب می‌سازم.
                 </>
               ) : (
                 <>
                   I build{" "}
-                  <span className="gradient-text">delightful interfaces</span>{" "}
+                  <span className="gradient-text">fast, secure back ends</span>{" "}
                   for the web.
                 </>
               )}
@@ -181,82 +260,69 @@ export function HomePage({ locale }: HomePageProps) {
         </div>
       </section>
 
-      {/* 3. RTL as a Strength */}
-      <section className={`container ${styles.section}`}>
-        <Reveal>
-          <RtlDemo
-            locale={locale}
-            timecode={`${t.home.timecodeRtl} — RTL AS A STRENGTH`}
-            title={t.home.rtlDemoTitle}
-            subtitle={t.home.rtlDemoSubtitle}
-          />
-        </Reveal>
-      </section>
-
-      {/* 4. Showreel — scrubbable wide card */}
-      <section className={`container ${styles.section}`}>
-        <Reveal>
-          <div className={styles.sectionHeaderSplit}>
-            <div>
-              <span className="timecode">{t.home.timecodeReel} — SHOWREEL</span>
-              <h2 className={styles.sectionTitle}>{t.home.showreelTitle}</h2>
-            </div>
-            <p className={styles.sectionSubtitle}>{t.home.showreelSubtitle}</p>
-          </div>
-        </Reveal>
-
-        <Reveal delay={80}>
-          <WideReelCard locale={locale} />
-        </Reveal>
-      </section>
-
-      {/* 5. Field Notes — typography-first article list */}
-      <section className={`container ${styles.section}`}>
+      {/* 3. Tech stack */}
+      <section id="stack" className={`container ${styles.section}`}>
         <Reveal>
           <div className={styles.sectionHeader}>
-            <span className="timecode">{t.home.timecodeNotes} — FIELD NOTES</span>
-            <h2 className={styles.sectionTitle}>{t.home.notesTitle}</h2>
-            <p className={styles.sectionSubtitle}>{t.home.notesSubtitle}</p>
+            <span className="timecode">{t.home.timecodeStack} — STACK</span>
+            <h2 className={styles.sectionTitle}>{t.home.stackTitle}</h2>
+            <p className={styles.sectionSubtitle}>{t.home.stackSubtitle}</p>
           </div>
         </Reveal>
 
-        <div className={styles.notesList}>
-          {notes.map((note, index) => (
-            <Reveal key={note.slug} delay={index * 70}>
-              <Link
-                href={localePath(locale, `/notes/${note.slug}`)}
-                className={styles.noteRow}
-              >
-                <div className={styles.noteMeta}>
-                  <span>{note.date}</span>
-                  <span className={styles.noteDot} aria-hidden="true" />
-                  <span>{note.locale.toUpperCase()}</span>
-                  {note.draft && (
-                    <span className="chip chip-sample">{t.notes.sampleBadge}</span>
-                  )}
+        <div className={styles.stackGrid}>
+          {stackGroups.map((group, index) => (
+            <Reveal key={group.title} delay={index * 80}>
+              <div className={styles.stackCard}>
+                <span className={styles.stackLabel}>{group.title}</span>
+                <div className={styles.stackChips}>
+                  {group.items.map((item) => (
+                    <span key={item} className={styles.stackChip}>
+                      {item}
+                    </span>
+                  ))}
                 </div>
-
-                <div className={styles.noteBody}>
-                  <h3 className={styles.noteTitle}>{note.title}</h3>
-                  <p className={styles.noteSummary}>{note.summary}</p>
-                </div>
-
-                <span className={styles.noteCta}>
-                  {t.notes.readMore}
-                  <ArrowUpRight
-                    size={15}
-                    className="rtl-flip"
-                    aria-hidden="true"
-                  />
-                </span>
-              </Link>
+              </div>
             </Reveal>
           ))}
         </div>
       </section>
 
-      {/* 6. About + Collaboration */}
-      <section className={`container ${styles.section}`}>
+      {/* 4. Experience & education */}
+      <section id="experience" className={`container ${styles.section}`}>
+        <Reveal>
+          <div className={styles.sectionHeader}>
+            <span className="timecode">
+              {t.home.timecodeExperience} — EXPERIENCE
+            </span>
+            <h2 className={styles.sectionTitle}>{t.home.experienceTitle}</h2>
+            <p className={styles.sectionSubtitle}>
+              {t.home.experienceSubtitle}
+            </p>
+          </div>
+        </Reveal>
+
+        <div className={styles.timeline}>
+          {experienceItems.map((item, index) => (
+            <Reveal key={item.title} delay={index * 80}>
+              <div className={styles.timelineItem}>
+                <span className={styles.timelineDot} aria-hidden="true" />
+                <div className={styles.timelineBody}>
+                  <div className={styles.timelineTop}>
+                    <h3 className={styles.timelineTitle}>{item.title}</h3>
+                    <span className={styles.timelinePeriod}>{item.period}</span>
+                  </div>
+                  <p className={styles.timelineOrg}>{item.org}</p>
+                  <p className={styles.timelineDesc}>{item.description}</p>
+                </div>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
+      {/* 5. About + quick facts */}
+      <section id="about" className={`container ${styles.section}`}>
         <Reveal>
           <div className={styles.aboutSplit}>
             <div className={styles.aboutMain}>
@@ -272,18 +338,22 @@ export function HomePage({ locale }: HomePageProps) {
               </Link>
             </div>
 
-            <aside className={styles.collabCard}>
-              <div className={styles.collabLabel}>
-                <HoopoeBadge />
-                <span>{t.home.teamLabel}</span>
-              </div>
-              <p className={styles.collabBody}>{t.home.teamNote}</p>
+            <aside className={styles.factsCard}>
+              <span className={styles.factsLabel}>{t.home.factsLabel}</span>
+              <dl className={styles.factsList}>
+                {t.home.facts.map((fact) => (
+                  <div key={fact.label} className={styles.factRow}>
+                    <dt>{fact.label}</dt>
+                    <dd>{fact.value}</dd>
+                  </div>
+                ))}
+              </dl>
             </aside>
           </div>
         </Reveal>
       </section>
 
-      {/* 7. Final Contact Card */}
+      {/* 6. Final Contact Card */}
       <section className={`container ${styles.section}`}>
         <Reveal>
           <div className={styles.finalCard}>

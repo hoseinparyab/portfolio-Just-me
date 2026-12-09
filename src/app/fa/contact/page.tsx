@@ -5,7 +5,8 @@ export const metadata = buildPageMetadata({
   locale: "fa",
   path: "/contact",
   title: "تماس — حسین پاریاب",
-  description: "ارسال پیام برای پروژه‌های فریلنسری یا فرصت‌های شغلی UI/UX و فرانت‌اند.",
+  description:
+    "ارسال پیام برای پروژه‌های فریلنسری Laravel/PHP یا فرصت‌های شغلی بک‌اند.",
 });
 
 export default function FaContactPage() {

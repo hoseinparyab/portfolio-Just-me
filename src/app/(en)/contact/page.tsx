@@ -5,7 +5,8 @@ export const metadata = buildPageMetadata({
   locale: "en",
   path: "/contact",
   title: "Contact — Hosein Paryab",
-  description: "Get in touch for freelance UI/UX & front-end work or hiring.",
+  description:
+    "Get in touch for freelance Laravel/PHP back-end work or hiring.",
 });
 
 export default function EnContactPage() {

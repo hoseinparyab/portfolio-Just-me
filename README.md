@@ -1,16 +1,16 @@
 # portfolio-Just-me
 
-Personal portfolio of **Hosein Paryab** — UI/UX designer & front-end developer.
+Personal portfolio of **Hosein Paryab** — back-end developer (PHP / Laravel / MySQL).
 
-A bilingual (English / Persian RTL) portfolio with case studies, field notes and a
-showreel. The visual language is playful: a dark canvas, dotted rainbow, chunky
-buttons, springy micro-interactions and scroll-reveal animations.
+A bilingual (English / Persian RTL) portfolio with real case studies and a
+resume. The visual language is playful: a dark canvas, a floating code window,
+chunky buttons, springy micro-interactions and scroll-reveal animations.
 
 ## Tech
 
 - **Next.js 15** (App Router) + **React 19** + **TypeScript**
 - CSS Modules, custom properties and CSS logical properties (RTL/LTR)
-- `next-mdx-remote` for case studies and field notes
+- `next-mdx-remote` for case studies
 - `lucide-react` icons, self-hosted Google fonts via `next/font`
 - Light/dark theme with a system-aware, localStorage-backed toggle
 - Accessible motion with `prefers-reduced-motion` support
@@ -28,10 +28,10 @@ pnpm typecheck   # TypeScript check
 ## Structure
 
 ```
-content/          MDX case studies & field notes (en + fa)
+content/          MDX case studies (en + fa)
 public/           static assets (resume, images)
 src/app/          App Router routes, metadata, sitemap
-src/components/   UI components (header, hero, cards, demos…)
+src/components/   UI components (header, hero, cards, code window…)
 src/lib/          i18n dictionary, content loaders, metadata helpers
 src/styles/       design tokens + global styles
 ```

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { Mail, Send } from "lucide-react";
+import { Download, Mail, MapPin, Phone, Send } from "lucide-react";
 import { dictionary, type Locale } from "@/lib/i18n";
 import { playSound } from "@/lib/sound";
 
@@ -122,6 +122,10 @@ export function ContactPage({ locale }: ContactPageProps) {
             <Mail size={15} aria-hidden="true" />
             <span>hoseinparyab1@gmail.com</span>
           </a>
+          <a href="tel:+989022765604" className="btn btn-secondary">
+            <Phone size={15} aria-hidden="true" />
+            <span dir="ltr">+98 902 276 5604</span>
+          </a>
           <a
             href="https://github.com/hoseinparyab"
             target="_blank"
@@ -138,7 +142,30 @@ export function ContactPage({ locale }: ContactPageProps) {
           >
             {t.home.linkedin}
           </a>
+          <a
+            href="/resume/Hoseinparyab.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn btn-secondary"
+          >
+            <Download size={15} aria-hidden="true" />
+            <span>{t.home.resume}</span>
+          </a>
         </div>
+        <p
+          style={{
+            display: "inline-flex",
+            alignItems: "center",
+            gap: "0.4rem",
+            color: "var(--ink-muted)",
+            fontSize: "var(--text-sm)",
+          }}
+        >
+          <MapPin size={14} aria-hidden="true" />
+          <span>
+            {t.contact.location}: {t.contact.locationValue}
+          </span>
+        </p>
       </section>
     </div>
   );

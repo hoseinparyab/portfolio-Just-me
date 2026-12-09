@@ -18,7 +18,7 @@ export async function generateMetadata({
     locale: "fa",
     path: `/work/${slug}`,
     title: title ? `${title} — حسین پاریاب` : "مطالعه موردی — حسین پاریاب",
-    description: cs?.summaryFa ?? cs?.summary ?? "مطالعه موردی طراحی و فرانت‌اند",
+    description: cs?.summaryFa ?? cs?.summary ?? "مطالعه موردی بک‌اند Laravel / PHP",
   });
 }
 

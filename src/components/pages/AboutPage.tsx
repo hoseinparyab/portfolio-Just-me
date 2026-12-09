@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { HoopoeBadge } from "@/components/HoopoeBadge";
+import { ArrowRight, Download } from "lucide-react";
 import { dictionary, localePath, type Locale } from "@/lib/i18n";
 
 interface AboutPageProps {
@@ -13,31 +13,61 @@ export function AboutPage({ locale }: AboutPageProps) {
     locale === "fa"
       ? [
           {
-            title: "طراحی رابط و تجربه کاربری",
-            items: ["طراحی محصول و وایرفریم", "سیستم‌های طراحی در Figma", "معماری اطلاعات و تست کاربردپذیری"],
+            title: "بک‌اند",
+            items: ["PHP · شیءگرا و MVC", "Laravel", "MySQL", "Python"],
           },
           {
-            title: "توسعه وب و بک‌اند (۶ سال تجربه)",
-            items: ["React و Next.js (App Router) و TypeScript", "CSS منطقی و رابط‌های دوزبانه RTL/LTR", "PHP، Laravel، MySQL و Python (فروشگاه و CMS)"],
+            title: "فرانت‌اند",
+            items: ["HTML5 و CSS3", "JavaScript و jQuery", "Bootstrap", "چیدمان واکنش‌گرا"],
           },
           {
-            title: "ویدیو و جامعه‌شناسی",
-            items: ["تدوین ریتمیک و موشن‌گرافیک", "زیرنویس فارسی و داستان‌گویی", "مشاهده میدانی رفتار واقعی کاربران"],
+            title: "مهندسی",
+            items: ["کدنویسی تمیز و قابل نگهداری", "توسعه امن", "بهینه‌سازی عملکرد", "مقیاس‌پذیری"],
           },
         ]
       : [
           {
-            title: "UI/UX & Product Design",
-            items: ["Product flows & wireframing", "Figma token & component systems", "Usability observation & plain-language UX"],
+            title: "Back-End",
+            items: ["PHP (OOP & MVC)", "Laravel", "MySQL", "Python"],
           },
           {
-            title: "Web Engineering (6 Years)",
-            items: ["React, Next.js (App Router) & TypeScript", "CSS logical properties & Persian RTL craft", "PHP, Laravel, MySQL & Python (CMS & e-commerce)"],
+            title: "Front-End",
+            items: ["HTML5 & CSS3", "JavaScript & jQuery", "Bootstrap", "Responsive layouts"],
           },
           {
-            title: "Video & Sociology",
-            items: ["Video editing & motion graphics", "Persian subtitling & pacing", "Qualitative user observation"],
+            title: "Engineering",
+            items: ["Clean, maintainable code", "Security-focused development", "Performance optimization", "Scalability"],
           },
+        ];
+
+  const experience =
+    locale === "fa"
+      ? {
+          title: "برنامه‌نویس بک‌اند فریلنس",
+          period: "بیش از ۶ سال",
+          body:
+            "ساخت و تحویل سیستم‌های مدیریت محتوا و فروشگاه‌های آنلاین با Laravel، PHP و MySQL؛ همراه با پیاده‌سازی رابط‌های فرانت‌اند با HTML، CSS، JavaScript و Bootstrap.",
+        }
+      : {
+          title: "Freelance Back-End Developer",
+          period: "6+ years",
+          body:
+            "Built and delivered CMS platforms and online stores with Laravel, PHP and MySQL, plus the front-end layer in HTML, CSS, JavaScript and Bootstrap.",
+        };
+
+  const courses =
+    locale === "fa"
+      ? [
+          "مسترکلاس توسعه وب — آکادمی یادیفای",
+          "دوره متخصص Laravel — آکادمی سون لرن",
+          "دوره جامع Laravel — آکادمی تاپ لرن",
+          "دوره جامع PHP — آکادمی تاپ لرن",
+        ]
+      : [
+          "Web Development Masterclass — Yadify Academy",
+          "Laravel Specialist — Sonlearn",
+          "Comprehensive Laravel — Toplearn",
+          "Comprehensive PHP — Toplearn",
         ];
 
   return (
@@ -88,17 +118,54 @@ export function AboutPage({ locale }: AboutPageProps) {
           border: "1px solid var(--border)",
           borderRadius: "var(--radius-card)",
           display: "grid",
+          gap: "var(--space-2)",
+        }}
+      >
+        <h2 style={{ fontSize: "var(--text-lg)" }}>{t.about.experienceTitle}</h2>
+        <p style={{ color: "var(--ink-muted)" }}>
+          <strong style={{ color: "var(--ink)" }}>{experience.title}</strong>{" "}
+          — {locale === "fa" ? "قائم‌شهر، مازندران" : "Qaem Shahr, Mazandaran"} ·{" "}
+          {experience.period}
+        </p>
+        <p style={{ color: "var(--ink-muted)", fontSize: "var(--text-sm)" }}>
+          {experience.body}
+        </p>
+      </section>
+
+      <section
+        style={{
+          padding: "var(--space-4)",
+          backgroundColor: "var(--surface)",
+          border: "1px solid var(--border)",
+          borderRadius: "var(--radius-card)",
+          display: "grid",
           gap: "var(--space-1)",
         }}
       >
-        <h2 style={{ fontSize: "var(--text-lg)" }}>
-          {locale === "fa" ? "تحصیلات" : "Education"}
-        </h2>
+        <h2 style={{ fontSize: "var(--text-lg)" }}>{t.about.educationTitle}</h2>
         <p style={{ color: "var(--ink-muted)" }}>
           {locale === "fa"
-            ? "کارشناسی مهندسی تکنولوژی نرم‌افزار کامپیوتر — دانشکده فنی امام محمد باقر، ساری (۱۳۹۸–۱۴۰۳)"
-            : "B.Sc. in Computer Software Engineering Technology — Imam Mohammad Bagher Technical College, Sari (2019–2025)"}
+            ? "کارشناسی مهندسی تکنولوژی نرم‌افزار کامپیوتر — دانشکده فنی امام محمد باقر، ساری (۱۳۹۸–۱۴۰۳) · معدل ۱۶ از ۲۰"
+            : "B.Sc. in Computer Software Engineering Technology — Imam Mohammad Bagher Technical College, Sari (2019–2025) · GPA 16/20"}
         </p>
+      </section>
+
+      <section
+        style={{
+          padding: "var(--space-4)",
+          backgroundColor: "var(--surface)",
+          border: "1px solid var(--border)",
+          borderRadius: "var(--radius-card)",
+          display: "grid",
+          gap: "var(--space-2)",
+        }}
+      >
+        <h2 style={{ fontSize: "var(--text-lg)" }}>{t.about.coursesTitle}</h2>
+        <ul style={{ margin: 0, paddingInlineStart: "1.2rem", color: "var(--ink-muted)", fontSize: "var(--text-sm)", display: "grid", gap: "0.4rem" }}>
+          {courses.map((course) => (
+            <li key={course}>{course}</li>
+          ))}
+        </ul>
       </section>
 
       <section
@@ -112,31 +179,21 @@ export function AboutPage({ locale }: AboutPageProps) {
       >
         <h2 style={{ fontSize: "var(--text-xl)" }}>{t.about.availabilityTitle}</h2>
         <p>{t.about.availabilityBody}</p>
-        <div style={{ marginBlockStart: "var(--space-2)" }}>
+        <div style={{ display: "flex", flexWrap: "wrap", gap: "var(--space-2)", marginBlockStart: "var(--space-2)" }}>
           <Link href={localePath(locale, "/contact")} className="btn btn-primary">
-            {t.hero.ctaContact}
+            <span>{t.hero.ctaContact}</span>
+            <ArrowRight size={15} className="rtl-flip" aria-hidden="true" />
           </Link>
+          <a
+            href="/resume/Hoseinparyab.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn btn-secondary"
+          >
+            <Download size={15} aria-hidden="true" />
+            <span>{t.home.resume}</span>
+          </a>
         </div>
-      </section>
-
-      <section
-        style={{
-          display: "inline-flex",
-          alignItems: "center",
-          gap: "var(--space-2)",
-          padding: "var(--space-2) var(--space-3)",
-          backgroundColor: "var(--surface)",
-          border: "1px solid var(--border)",
-          borderRadius: "var(--radius-button)",
-          fontSize: "var(--text-xs)",
-          color: "var(--ink-muted)",
-          maxWidth: "fit-content",
-        }}
-      >
-        <HoopoeBadge />
-        <span>
-          <strong>{t.home.teamLabel}:</strong> {t.home.teamNote}
-        </span>
       </section>
     </div>
   );

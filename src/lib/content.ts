@@ -1,9 +1,8 @@
 import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
-import type { Locale } from "./i18n";
 
-export type CaseStudyKind = "design" | "design-code" | "commercial";
+export type CaseStudyKind = "laravel" | "php" | "commercial";
 
 export type CaseStudy = {
   slug: string;
@@ -34,22 +33,8 @@ export type CaseStudyWithBody = CaseStudy & {
   content: string;
 };
 
-export type FieldNote = {
-  slug: string;
-  title: string;
-  date: string;
-  locale: Locale;
-  summary: string;
-  draft?: boolean;
-};
-
-export type FieldNoteWithBody = FieldNote & {
-  content: string;
-};
-
 const CONTENT_ROOT = path.join(process.cwd(), "content");
 const WORK_DIR = path.join(CONTENT_ROOT, "work");
-const NOTES_DIR = path.join(CONTENT_ROOT, "notes");
 
 export function getAllCaseStudies(): CaseStudy[] {
   if (!fs.existsSync(WORK_DIR)) return [];
@@ -81,10 +66,10 @@ export function getAllCaseStudies(): CaseStudy[] {
     };
   });
 
-  // Keep consistent order: design -> design-code -> commercial
+  // Keep a stable order: Laravel -> PHP -> commercial
   const order: Record<CaseStudyKind, number> = {
-    design: 0,
-    "design-code": 1,
+    laravel: 0,
+    php: 1,
     commercial: 2,
   };
   return items.sort((a, b) => order[a.kind] - order[b.kind]);
@@ -105,51 +90,3 @@ export function getCaseStudyBySlug(slug: string): CaseStudyWithBody | null {
   };
 }
 
-export function getAllFieldNotes(locale?: Locale): FieldNote[] {
-  if (!fs.existsSync(NOTES_DIR)) return [];
-  const files = fs.readdirSync(NOTES_DIR).filter((f) => f.endsWith(".mdx"));
-
-  const notes = files.map((file) => {
-    const slug = file.replace(/\.mdx$/, "");
-    const raw = fs.readFileSync(path.join(NOTES_DIR, file), "utf8");
-    const { data } = matter(raw);
-    return {
-      slug: String(data.slug ?? slug),
-      title: String(data.title ?? slug),
-      date: String(data.date ?? "2026-01-01"),
-      locale: (data.locale === "fa" ? "fa" : "en") as Locale,
-      summary: String(data.summary ?? ""),
-      draft: Boolean(data.draft),
-    };
-  });
-
-  const filtered = locale ? notes.filter((n) => n.locale === locale) : notes;
-  return filtered.sort((a, b) => (a.date < b.date ? 1 : -1));
-}
-
-export function getFieldNoteBySlug(
-  slug: string,
-  locale?: Locale
-): FieldNoteWithBody | null {
-  if (!fs.existsSync(NOTES_DIR)) return null;
-  const files = fs.readdirSync(NOTES_DIR).filter((f) => f.endsWith(".mdx"));
-
-  for (const file of files) {
-    const raw = fs.readFileSync(path.join(NOTES_DIR, file), "utf8");
-    const { data, content } = matter(raw);
-    const noteSlug = String(data.slug ?? file.replace(/\.mdx$/, ""));
-    const noteLocale = (data.locale === "fa" ? "fa" : "en") as Locale;
-    if (noteSlug === slug && (!locale || noteLocale === locale)) {
-      return {
-        slug: noteSlug,
-        title: String(data.title ?? noteSlug),
-        date: String(data.date ?? "2026-01-01"),
-        locale: noteLocale,
-        summary: String(data.summary ?? ""),
-        draft: Boolean(data.draft),
-        content,
-      };
-    }
-  }
-  return null;
-}

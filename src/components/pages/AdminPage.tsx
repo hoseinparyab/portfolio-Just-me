@@ -54,6 +54,7 @@ export function AdminPage({ locale, initialAuthenticated }: AdminPageProps) {
 
   const [caseStudies, setCaseStudies] = useState<CaseStudyWithBody[]>([]);
   const [messages, setMessages] = useState<ContactMessage[]>([]);
+  const [dbStatus, setDbStatus] = useState<"mongodb" | "file-fallback" | "checking">("checking");
   const [loading, setLoading] = useState(false);
   const [statusMsg, setStatusMsg] = useState<string | null>(null);
 
@@ -63,9 +64,10 @@ export function AdminPage({ locale, initialAuthenticated }: AdminPageProps) {
   const loadData = useCallback(async () => {
     setLoading(true);
     try {
-      const [wRes, mRes] = await Promise.all([
+      const [wRes, mRes, hRes] = await Promise.all([
         fetch("/api/admin/work"),
         fetch("/api/admin/messages"),
+        fetch("/api/health"),
       ]);
       if (wRes.status === 401 || mRes.status === 401) {
         setAuthed(false);
@@ -78,6 +80,10 @@ export function AdminPage({ locale, initialAuthenticated }: AdminPageProps) {
       if (mRes.ok) {
         const mJson = (await mRes.json()) as { messages: ContactMessage[] };
         setMessages(mJson.messages);
+      }
+      if (hRes.ok) {
+        const hJson = (await hRes.json()) as { storage?: "mongodb" | "file-fallback" };
+        if (hJson.storage) setDbStatus(hJson.storage);
       }
     } finally {
       setLoading(false);
@@ -264,8 +270,21 @@ export function AdminPage({ locale, initialAuthenticated }: AdminPageProps) {
         </div>
       </div>
 
-      {/* Quick Links */}
+      {/* Quick Links + DB Status */}
       <div className={styles.quickLinks}>
+        <span className="chip">
+          {dbStatus === "mongodb"
+            ? isFa
+              ? "دیتابیس: MongoDB متصل"
+              : "DB: MongoDB Connected"
+            : dbStatus === "file-fallback"
+            ? isFa
+              ? "دیتابیس: حالت فایل لوکال (MONGODB_URI تنظیم نشده)"
+              : "DB: Local File Fallback"
+            : isFa
+            ? "در حال بررسی دیتابیس..."
+            : "Checking DB..."}
+        </span>
         <Link href={localePath(locale, "/")} className="chip">
           {isFa ? "صفحه اصلی" : "Home"}
         </Link>

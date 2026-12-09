@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
 import { addMessage } from "@/lib/messages-store";
 
+export const runtime = "nodejs";
+
 export async function POST(req: Request) {
   try {
     const body = (await req.json()) as {
@@ -22,7 +24,7 @@ export async function POST(req: Request) {
       );
     }
 
-    const saved = addMessage({ name, email, message, locale });
+    const saved = await addMessage({ name, email, message, locale });
     return NextResponse.json({ ok: true, id: saved.id }, { status: 201 });
   } catch {
     return NextResponse.json(

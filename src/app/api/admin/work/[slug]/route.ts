@@ -1,12 +1,11 @@
-import fs from "node:fs";
-import path from "node:path";
-import matter from "gray-matter";
 import { revalidatePath } from "next/cache";
 import { NextResponse } from "next/server";
 import { isAdminAuthenticated } from "@/lib/admin-auth";
 import type { CaseStudyKind } from "@/lib/content";
+import { deleteWorkInStore, updateWorkInStore } from "@/lib/work-store";
 
-const WORK_DIR = path.join(process.cwd(), "content", "work");
+export const runtime = "nodejs";
+
 const VALID_KINDS: CaseStudyKind[] = ["product", "laravel", "php", "commercial"];
 
 function isValidSlug(slug: string): boolean {
@@ -26,11 +25,6 @@ export async function PUT(
     return NextResponse.json({ error: "Invalid slug" }, { status: 400 });
   }
 
-  const targetPath = path.join(WORK_DIR, `${slug}.mdx`);
-  if (!fs.existsSync(targetPath)) {
-    return NextResponse.json({ error: "Case study not found" }, { status: 404 });
-  }
-
   try {
     const body = (await req.json()) as Record<string, unknown>;
     const kind = VALID_KINDS.includes(body.kind as CaseStudyKind)
@@ -42,34 +36,34 @@ export async function PUT(
         ? (body.links as { figma?: string; demo?: string; repo?: string })
         : undefined;
 
-    const cleanLinks: Record<string, string> = {};
-    if (links?.demo?.trim()) cleanLinks.demo = links.demo.trim();
-    if (links?.figma?.trim()) cleanLinks.figma = links.figma.trim();
-    if (links?.repo?.trim()) cleanLinks.repo = links.repo.trim();
-
-    const frontmatter: Record<string, unknown> = {
+    const updated = await updateWorkInStore(slug, {
       title: String(body.title ?? slug),
-      ...(body.titleFa ? { titleFa: String(body.titleFa) } : {}),
+      titleFa: body.titleFa ? String(body.titleFa) : undefined,
       kind,
       role: String(body.role ?? ""),
-      ...(body.roleFa ? { roleFa: String(body.roleFa) } : {}),
+      roleFa: body.roleFa ? String(body.roleFa) : undefined,
       year: Number(body.year ?? new Date().getFullYear()),
       summary: String(body.summary ?? ""),
-      ...(body.summaryFa ? { summaryFa: String(body.summaryFa) } : {}),
+      summaryFa: body.summaryFa ? String(body.summaryFa) : undefined,
       problem: String(body.problem ?? ""),
-      ...(body.problemFa ? { problemFa: String(body.problemFa) } : {}),
+      problemFa: body.problemFa ? String(body.problemFa) : undefined,
       result: String(body.result ?? ""),
-      ...(body.resultFa ? { resultFa: String(body.resultFa) } : {}),
+      resultFa: body.resultFa ? String(body.resultFa) : undefined,
       whoUsesIt: String(body.whoUsesIt ?? ""),
-      ...(body.whoUsesItFa ? { whoUsesItFa: String(body.whoUsesItFa) } : {}),
-      ...(Object.keys(cleanLinks).length > 0 ? { links: cleanLinks } : {}),
+      whoUsesItFa: body.whoUsesItFa ? String(body.whoUsesItFa) : undefined,
+      links: {
+        demo: links?.demo?.trim() || undefined,
+        figma: links?.figma?.trim() || undefined,
+        repo: links?.repo?.trim() || undefined,
+      },
       cover: String(body.cover || "/images/work/placeholder-1.svg"),
       draft: Boolean(body.draft),
-    };
+      content: typeof body.content === "string" ? body.content : "",
+    });
 
-    const mdxBody = typeof body.content === "string" ? body.content : "";
-    const fileContent = matter.stringify(mdxBody, frontmatter);
-    fs.writeFileSync(targetPath, fileContent, "utf8");
+    if (!updated) {
+      return NextResponse.json({ error: "Case study not found" }, { status: 404 });
+    }
 
     revalidatePath("/");
     revalidatePath("/fa");
@@ -98,12 +92,11 @@ export async function DELETE(
     return NextResponse.json({ error: "Invalid slug" }, { status: 400 });
   }
 
-  const targetPath = path.join(WORK_DIR, `${slug}.mdx`);
-  if (!fs.existsSync(targetPath)) {
+  const deleted = await deleteWorkInStore(slug);
+  if (!deleted) {
     return NextResponse.json({ error: "Case study not found" }, { status: 404 });
   }
 
-  fs.unlinkSync(targetPath);
   revalidatePath("/");
   revalidatePath("/fa");
   revalidatePath(`/work/${slug}`);

@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import { getDb } from "./mongodb";
 
 export type ContactMessage = {
   id: string;
@@ -11,6 +12,7 @@ export type ContactMessage = {
   read: boolean;
 };
 
+const COLLECTION_NAME = "messages";
 const DATA_DIR = path.join(process.cwd(), "data");
 const MESSAGES_FILE = path.join(DATA_DIR, "messages.json");
 
@@ -23,7 +25,7 @@ function ensureMessagesFile(): void {
   }
 }
 
-export function getAllMessages(): ContactMessage[] {
+function readLocalMessages(): ContactMessage[] {
   try {
     ensureMessagesFile();
     const raw = fs.readFileSync(MESSAGES_FILE, "utf8");
@@ -34,18 +36,30 @@ export function getAllMessages(): ContactMessage[] {
   }
 }
 
-function saveMessages(messages: ContactMessage[]): void {
+function writeLocalMessages(messages: ContactMessage[]): void {
   ensureMessagesFile();
   fs.writeFileSync(MESSAGES_FILE, JSON.stringify(messages, null, 2), "utf8");
 }
 
-export function addMessage(input: {
+export async function getAllMessages(): Promise<ContactMessage[]> {
+  const db = await getDb();
+  if (db) {
+    const docs = await db
+      .collection<ContactMessage>(COLLECTION_NAME)
+      .find({}, { projection: { _id: 0 } })
+      .sort({ createdAt: -1 })
+      .toArray();
+    return docs;
+  }
+  return readLocalMessages();
+}
+
+export async function addMessage(input: {
   name: string;
   email: string;
   message: string;
   locale: "en" | "fa";
-}): ContactMessage {
-  const messages = getAllMessages();
+}): Promise<ContactMessage> {
   const item: ContactMessage = {
     id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
     name: input.name.trim(),
@@ -55,26 +69,51 @@ export function addMessage(input: {
     createdAt: new Date().toISOString(),
     read: false,
   };
+
+  const db = await getDb();
+  if (db) {
+    await db.collection<ContactMessage>(COLLECTION_NAME).insertOne({ ...item });
+    return item;
+  }
+
+  const messages = readLocalMessages();
   messages.unshift(item);
-  saveMessages(messages);
+  writeLocalMessages(messages);
   return item;
 }
 
-export function toggleMessageRead(id: string, read: boolean): boolean {
-  const messages = getAllMessages();
-  const idx = messages.findIndex((m) => m.id === id);
-  if (idx === -1) return false;
-  const target = messages[idx];
+export async function toggleMessageRead(
+  id: string,
+  read: boolean
+): Promise<boolean> {
+  const db = await getDb();
+  if (db) {
+    const res = await db
+      .collection<ContactMessage>(COLLECTION_NAME)
+      .updateOne({ id }, { $set: { read } });
+    return res.matchedCount > 0;
+  }
+
+  const messages = readLocalMessages();
+  const target = messages.find((m) => m.id === id);
   if (!target) return false;
   target.read = read;
-  saveMessages(messages);
+  writeLocalMessages(messages);
   return true;
 }
 
-export function deleteMessage(id: string): boolean {
-  const messages = getAllMessages();
+export async function deleteMessage(id: string): Promise<boolean> {
+  const db = await getDb();
+  if (db) {
+    const res = await db
+      .collection<ContactMessage>(COLLECTION_NAME)
+      .deleteOne({ id });
+    return res.deletedCount > 0;
+  }
+
+  const messages = readLocalMessages();
   const next = messages.filter((m) => m.id !== id);
   if (next.length === messages.length) return false;
-  saveMessages(next);
+  writeLocalMessages(next);
   return true;
 }

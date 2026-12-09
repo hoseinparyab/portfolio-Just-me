@@ -10,24 +10,28 @@ export function HeroBackdrop({ children }: HeroBackdropProps) {
     <div className={styles.backdrop}>
       <div className={styles.decorLayer} aria-hidden="true">
         <div className={styles.orb} />
-        <svg
+        <span
           className={styles.sparkleOne}
-          width={22}
-          height={22}
-          viewBox="0 0 24 24"
-          fill="currentColor"
+          style={{
+            fontFamily: "var(--font-mono)",
+            fontSize: "20px",
+            fontWeight: 700,
+            lineHeight: 1,
+          }}
         >
-          <path d="M12 1L14.6 9.4L23 12L14.6 14.6L12 23L9.4 14.6L1 12L9.4 9.4L12 1Z" />
-        </svg>
-        <svg
+          {"{ }"}
+        </span>
+        <span
           className={styles.sparkleTwo}
-          width={15}
-          height={15}
-          viewBox="0 0 24 24"
-          fill="currentColor"
+          style={{
+            fontFamily: "var(--font-mono)",
+            fontSize: "15px",
+            fontWeight: 700,
+            lineHeight: 1,
+          }}
         >
-          <path d="M12 1L14.6 9.4L23 12L14.6 14.6L12 23L9.4 14.6L1 12L9.4 9.4L12 1Z" />
-        </svg>
+          {"</>"}
+        </span>
       </div>
 
       <div className={styles.inner}>{children}</div>

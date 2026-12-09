@@ -13,17 +13,29 @@ interface HomePageProps {
   locale: Locale;
 }
 
-function Star({ size = 18 }: { size?: number }) {
+function CodeGlyph({
+  symbol,
+  size = 18,
+}: {
+  symbol: string;
+  size?: number;
+}) {
   return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      fill="currentColor"
+    <span
       aria-hidden="true"
+      style={{
+        fontFamily: "var(--font-mono)",
+        fontSize: `${size}px`,
+        fontWeight: 700,
+        lineHeight: 1,
+        letterSpacing: "-0.04em",
+        userSelect: "none",
+        direction: "ltr",
+        display: "inline-block",
+      }}
     >
-      <path d="M12 0l2.7 9.3L24 12l-9.3 2.7L12 24l-2.7-9.3L0 12l9.3-2.7z" />
-    </svg>
+      {symbol}
+    </span>
   );
 }
 
@@ -128,13 +140,13 @@ export function HomePage({ locale }: HomePageProps) {
         <div className={styles.heroDecor} aria-hidden="true">
           <CodeWindow className={styles.codeScene} />
           <span className={`${styles.sparkle} ${styles.sparkleA}`}>
-            <Star size={22} />
+            <CodeGlyph symbol="{ }" size={20} />
           </span>
           <span className={`${styles.sparkle} ${styles.sparkleB}`}>
-            <Star size={14} />
+            <CodeGlyph symbol="</>" size={16} />
           </span>
           <span className={`${styles.sparkle} ${styles.sparkleC}`}>
-            <Star size={10} />
+            <CodeGlyph symbol="=>" size={15} />
           </span>
         </div>
 
@@ -385,10 +397,10 @@ export function HomePage({ locale }: HomePageProps) {
         <Reveal>
           <div className={styles.finalCard}>
             <span className={`${styles.finalStar} ${styles.finalStarA}`} aria-hidden="true">
-              <Star size={26} />
+              <CodeGlyph symbol="</>" size={22} />
             </span>
             <span className={`${styles.finalStar} ${styles.finalStarB}`} aria-hidden="true">
-              <Star size={14} />
+              <CodeGlyph symbol="{ }" size={16} />
             </span>
 
             <div className={styles.finalCopy}>

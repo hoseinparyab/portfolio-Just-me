@@ -47,6 +47,7 @@ export function RootShell({ locale, children }: RootShellProps) {
   return (
     <html lang={locale} dir={dir} className={fontVars} suppressHydrationWarning>
       <head>
+        <meta name="darkreader-lock" />
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
         <noscript
           dangerouslySetInnerHTML={{
@@ -55,7 +56,7 @@ export function RootShell({ locale, children }: RootShellProps) {
           }}
         />
       </head>
-      <body>
+      <body suppressHydrationWarning>
         <a href="#main-content" className="skip-link">
           {t.skipToContent}
         </a>

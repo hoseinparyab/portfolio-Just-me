@@ -3,6 +3,7 @@ import { Figtree, Red_Hat_Mono, Vazirmatn } from "next/font/google";
 import { Header } from "./Header";
 import { Footer } from "./Footer";
 import { Playhead } from "./Playhead";
+import { Preloader } from "./Preloader";
 import { dictionary, type Locale } from "@/lib/i18n";
 
 const figtree = Figtree({
@@ -52,11 +53,12 @@ export function RootShell({ locale, children }: RootShellProps) {
         <noscript
           dangerouslySetInnerHTML={{
             __html:
-              "<style>.reveal{opacity:1!important;transform:none!important}</style>",
+              "<style>.reveal{opacity:1!important;transform:none!important}.preloader-root{display:none!important}</style>",
           }}
         />
       </head>
       <body suppressHydrationWarning>
+        <Preloader />
         <a href="#main-content" className="skip-link">
           {t.skipToContent}
         </a>

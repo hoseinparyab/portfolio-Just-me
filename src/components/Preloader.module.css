@@ -1,0 +1,102 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: grid;
+  place-items: center;
+  background-color: var(--bg);
+  transition:
+    opacity 520ms var(--ease-out),
+    transform 560ms var(--ease-out),
+    visibility 520ms var(--ease-out);
+}
+
+.leaving {
+  opacity: 0;
+  transform: scale(1.02);
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.center {
+  display: grid;
+  justify-items: center;
+  gap: 1.15rem;
+}
+
+.markWrap {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: 1.1rem;
+  border-radius: 50%;
+  color: var(--brand);
+  animation: preloader-breathe 1.6s var(--ease-in-out) infinite;
+}
+
+.markWrap::before {
+  content: "";
+  position: absolute;
+  inset: -20%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--brand) 28%, transparent),
+    transparent 68%
+  );
+  filter: blur(14px);
+  z-index: -1;
+}
+
+.track {
+  inline-size: 9.5rem;
+  block-size: 3px;
+  border-radius: var(--radius-chip);
+  background-color: var(--border);
+  overflow: hidden;
+}
+
+.bar {
+  block-size: 100%;
+  inline-size: 100%;
+  background: linear-gradient(90deg, var(--brand), var(--highlight), var(--accent));
+  transform-origin: left center;
+  animation: preloader-fill 550ms var(--ease-out) forwards;
+}
+
+[dir="rtl"] .bar {
+  transform-origin: right center;
+}
+
+.caption {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  color: var(--ink-muted);
+  text-transform: uppercase;
+}
+
+@keyframes preloader-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes preloader-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .overlay {
+    display: none;
+  }
+}

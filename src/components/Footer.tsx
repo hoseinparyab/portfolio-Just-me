@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Mark } from "./Mark";
+import { Wordmark } from "./Wordmark";
 import { dictionary, localePath, type Locale } from "@/lib/i18n";
 import styles from "./Footer.module.css";
 
@@ -14,7 +14,9 @@ export function Footer({ locale }: FooterProps) {
     <footer className={styles.footer}>
       <div className={`container ${styles.inner}`}>
         <div className={styles.left}>
-          <Mark size={20} locale={locale} interactive={false} />
+          <span className={styles.logo}>
+            <Wordmark locale={locale} />
+          </span>
           <span>
             © {new Date().getFullYear()} {t.footer.copyright}
           </span>

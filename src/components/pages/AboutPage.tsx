@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, Download } from "lucide-react";
+import { TechIcon, type TechKey } from "@/components/TechIcon";
 import { dictionary, localePath, type Locale } from "@/lib/i18n";
 
 interface AboutPageProps {
@@ -9,34 +10,71 @@ interface AboutPageProps {
 export function AboutPage({ locale }: AboutPageProps) {
   const t = dictionary[locale];
 
-  const skillGroups =
+  const skillGroups: {
+    title: string;
+    items: { tech: TechKey; label: string }[];
+  }[] =
     locale === "fa"
       ? [
           {
             title: "بک‌اند",
-            items: ["PHP · شیءگرا و MVC", "Laravel", "MySQL", "Python"],
+            items: [
+              { tech: "php", label: "PHP · شیءگرا و MVC" },
+              { tech: "laravel", label: "Laravel" },
+              { tech: "mysql", label: "MySQL" },
+              { tech: "python", label: "Python" },
+            ],
           },
           {
             title: "فرانت‌اند",
-            items: ["HTML5 و CSS3", "JavaScript و jQuery", "Bootstrap", "چیدمان واکنش‌گرا"],
+            items: [
+              { tech: "html", label: "HTML5" },
+              { tech: "css", label: "CSS3" },
+              { tech: "js", label: "JavaScript" },
+              { tech: "jquery", label: "jQuery" },
+              { tech: "bootstrap", label: "Bootstrap" },
+              { tech: "responsive", label: "چیدمان واکنش‌گرا" },
+            ],
           },
           {
             title: "مهندسی",
-            items: ["کدنویسی تمیز و قابل نگهداری", "توسعه امن", "بهینه‌سازی عملکرد", "مقیاس‌پذیری"],
+            items: [
+              { tech: "clean", label: "کدنویسی تمیز و قابل نگهداری" },
+              { tech: "security", label: "توسعه امن" },
+              { tech: "performance", label: "بهینه‌سازی عملکرد" },
+              { tech: "scalability", label: "مقیاس‌پذیری" },
+            ],
           },
         ]
       : [
           {
             title: "Back-End",
-            items: ["PHP (OOP & MVC)", "Laravel", "MySQL", "Python"],
+            items: [
+              { tech: "php", label: "PHP (OOP & MVC)" },
+              { tech: "laravel", label: "Laravel" },
+              { tech: "mysql", label: "MySQL" },
+              { tech: "python", label: "Python" },
+            ],
           },
           {
             title: "Front-End",
-            items: ["HTML5 & CSS3", "JavaScript & jQuery", "Bootstrap", "Responsive layouts"],
+            items: [
+              { tech: "html", label: "HTML5" },
+              { tech: "css", label: "CSS3" },
+              { tech: "js", label: "JavaScript" },
+              { tech: "jquery", label: "jQuery" },
+              { tech: "bootstrap", label: "Bootstrap" },
+              { tech: "responsive", label: "Responsive layouts" },
+            ],
           },
           {
             title: "Engineering",
-            items: ["Clean, maintainable code", "Security-focused development", "Performance optimization", "Scalability"],
+            items: [
+              { tech: "clean", label: "Clean, maintainable code" },
+              { tech: "security", label: "Security-focused development" },
+              { tech: "performance", label: "Performance optimization" },
+              { tech: "scalability", label: "Scalability" },
+            ],
           },
         ];
 
@@ -128,9 +166,15 @@ export function AboutPage({ locale }: AboutPageProps) {
               }}
             >
               <h3 style={{ fontSize: "var(--text-base)" }}>{group.title}</h3>
-              <ul style={{ margin: 0, paddingInlineStart: "1.2rem", color: "var(--ink-muted)", fontSize: "var(--text-sm)", display: "grid", gap: "0.35rem" }}>
+              <ul style={{ margin: 0, paddingInlineStart: 0, listStyle: "none", color: "var(--ink-muted)", fontSize: "var(--text-sm)", display: "grid", gap: "0.35rem" }}>
                 {group.items.map((item) => (
-                  <li key={item}>{item}</li>
+                  <li
+                    key={item.label}
+                    style={{ display: "flex", alignItems: "center", gap: "0.45rem" }}
+                  >
+                    <TechIcon tech={item.tech} size={15} />
+                    <span>{item.label}</span>
+                  </li>
                 ))}
               </ul>
             </div>

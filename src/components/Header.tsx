@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Menu, Moon, Sun, Volume2, VolumeX, X } from "lucide-react";
-import { Mark } from "./Mark";
+import { Wordmark } from "./Wordmark";
 import { alternateLocale, dictionary, localePath, type Locale } from "@/lib/i18n";
 import { isSoundEnabled, playSound, setSoundEnabled } from "@/lib/sound";
 import styles from "./Header.module.css";
@@ -92,10 +92,9 @@ export function Header({ locale }: HeaderProps) {
           className={styles.brand}
           onClick={() => playSound("cut")}
         >
-          <span className={styles.brandMark}>
-            <Mark size={28} locale={locale} />
+          <span className={styles.brandText}>
+            <Wordmark locale={locale} />
           </span>
-          <span className={styles.brandText}>{t.siteName}</span>
         </Link>
 
         <nav className={styles.nav} aria-label="Primary">

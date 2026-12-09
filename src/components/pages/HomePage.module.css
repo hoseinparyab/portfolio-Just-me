@@ -516,6 +516,9 @@
 }
 
 .stackChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
   padding: 0.4rem 0.75rem;
   border: 1px solid var(--border);
   border-radius: 999px;
@@ -523,6 +526,14 @@
   font-size: var(--text-xs);
   font-weight: 650;
   color: var(--ink);
+  transition:
+    border-color var(--duration-fast) var(--ease-out),
+    background-color var(--duration-fast) var(--ease-out);
+}
+
+.stackChip:hover {
+  border-color: color-mix(in srgb, var(--brand) 45%, var(--border));
+  background: color-mix(in srgb, var(--brand) 7%, transparent);
 }
 
 /* ============ Experience timeline ============ */

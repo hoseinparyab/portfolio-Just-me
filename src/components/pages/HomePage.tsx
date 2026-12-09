@@ -4,6 +4,7 @@ import { Boop } from "@/components/Boop";
 import { Mark } from "@/components/Mark";
 import { CodeWindow } from "@/components/CodeWindow";
 import { Reveal } from "@/components/Reveal";
+import { TechIcon, type TechKey } from "@/components/TechIcon";
 import { getAllCaseStudies } from "@/lib/content";
 import { dictionary, localePath, type Locale } from "@/lib/i18n";
 import styles from "./HomePage.module.css";
@@ -30,36 +31,46 @@ export function HomePage({ locale }: HomePageProps) {
   const t = dictionary[locale];
   const caseStudies = getAllCaseStudies();
 
-  const stackGroups =
-    locale === "fa"
-      ? [
-          {
-            title: "بک‌اند",
-            items: ["PHP", "Laravel", "MySQL", "Python"],
-          },
-          {
-            title: "فرانت‌اند",
-            items: ["HTML5", "CSS3", "JavaScript", "jQuery", "Bootstrap"],
-          },
-          {
-            title: "مهندسی",
-            items: ["کدنویسی تمیز", "امنیت", "بهینه‌سازی عملکرد", "مقیاس‌پذیری"],
-          },
-        ]
-      : [
-          {
-            title: "Back-End",
-            items: ["PHP", "Laravel", "MySQL", "Python"],
-          },
-          {
-            title: "Front-End",
-            items: ["HTML5", "CSS3", "JavaScript", "jQuery", "Bootstrap"],
-          },
-          {
-            title: "Engineering",
-            items: ["Clean code", "Security", "Performance", "Scalability"],
-          },
-        ];
+  const stackGroups: {
+    title: string;
+    items: { tech: TechKey; label: string }[];
+  }[] = [
+    {
+      title: locale === "fa" ? "بک‌اند" : "Back-End",
+      items: [
+        { tech: "php", label: "PHP" },
+        { tech: "laravel", label: "Laravel" },
+        { tech: "mysql", label: "MySQL" },
+        { tech: "python", label: "Python" },
+      ],
+    },
+    {
+      title: locale === "fa" ? "فرانت‌اند" : "Front-End",
+      items: [
+        { tech: "html", label: "HTML5" },
+        { tech: "css", label: "CSS3" },
+        { tech: "js", label: "JavaScript" },
+        { tech: "jquery", label: "jQuery" },
+        { tech: "bootstrap", label: "Bootstrap" },
+        { tech: "responsive", label: locale === "fa" ? "واکنش‌گرا" : "Responsive" },
+      ],
+    },
+    {
+      title: locale === "fa" ? "مهندسی" : "Engineering",
+      items: [
+        { tech: "clean", label: locale === "fa" ? "کدنویسی تمیز" : "Clean code" },
+        { tech: "security", label: locale === "fa" ? "امنیت" : "Security" },
+        {
+          tech: "performance",
+          label: locale === "fa" ? "بهینه‌سازی عملکرد" : "Performance",
+        },
+        {
+          tech: "scalability",
+          label: locale === "fa" ? "مقیاس‌پذیری" : "Scalability",
+        },
+      ],
+    },
+  ];
 
   const experienceItems =
     locale === "fa"
@@ -277,8 +288,9 @@ export function HomePage({ locale }: HomePageProps) {
                 <span className={styles.stackLabel}>{group.title}</span>
                 <div className={styles.stackChips}>
                   {group.items.map((item) => (
-                    <span key={item} className={styles.stackChip}>
-                      {item}
+                    <span key={item.label} className={styles.stackChip}>
+                      <TechIcon tech={item.tech} />
+                      {item.label}
                     </span>
                   ))}
                 </div>

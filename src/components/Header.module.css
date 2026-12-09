@@ -29,8 +29,7 @@
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 0.6rem;
-  font-size: 1.125rem;
+  font-size: 1.25rem;
   font-weight: 800;
   letter-spacing: -0.03em;
   white-space: nowrap;
@@ -43,30 +42,9 @@
   color: var(--ink);
 }
 
-.brandMark {
-  display: grid;
-  place-items: center;
-  color: var(--brand);
-  filter: drop-shadow(0 0 14px color-mix(in srgb, var(--brand) 45%, transparent));
-}
-
 .brandText {
-  background-image: linear-gradient(
-    100deg,
-    var(--ink) 0%,
-    var(--ink) 42%,
-    var(--brand) 96%
-  );
-  background-size: 180% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  -webkit-text-fill-color: transparent;
-  transition: background-position 500ms var(--ease-out);
-}
-
-.brand:hover .brandText {
-  background-position: 100% 50%;
+  display: inline-flex;
+  align-items: baseline;
 }
 
 @keyframes brand-scooch {

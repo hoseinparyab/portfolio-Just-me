@@ -1,0 +1,33 @@
+.wordmark {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.3em;
+  font-family: var(--font-sans);
+  font-size: 1em;
+  line-height: 1;
+  letter-spacing: -0.035em;
+  white-space: nowrap;
+}
+
+.the {
+  font-weight: 300;
+  color: var(--ink-muted);
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+.name {
+  font-weight: 750;
+  color: var(--ink);
+}
+
+.wordmark:hover .the {
+  color: var(--brand);
+}
+
+.fa {
+  gap: 0;
+  font-family: var(--font-persian-heading);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}

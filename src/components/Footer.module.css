@@ -21,8 +21,8 @@
   color: var(--ink-muted);
 }
 
-.left svg {
-  color: var(--brand);
+.logo {
+  font-size: 1rem;
 }
 
 .links {

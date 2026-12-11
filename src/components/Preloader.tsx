@@ -35,7 +35,7 @@ export function Preloader() {
 
     const doneTimer = window.setTimeout(() => {
       setPhase("done");
-    }, 1120);
+    }, 1180);
 
     return () => {
       window.clearTimeout(leaveTimer);

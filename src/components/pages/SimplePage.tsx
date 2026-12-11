@@ -105,11 +105,12 @@ export function SimplePage({ locale }: SimplePageProps) {
             : "Built CMS platforms and online stores with Laravel, PHP and MySQL; independently built and shipped two live products: Dastresa and Perfect Icon."}
         </p>
         <p style={{ color: "var(--ink-muted)" }}>
-          {t.home.teamNote}{" "}
+          <strong>{t.home.teamNote}</strong>{" "}
           <a href={t.home.teamUrl} target="_blank" rel="noopener noreferrer">
             {t.home.teamName} (najino.com)
           </a>
-          .
+          {" · "}
+          {locale === "fa" ? "۱۴۰۳ – اکنون" : "2024 – Present"}.
         </p>
       </section>
 

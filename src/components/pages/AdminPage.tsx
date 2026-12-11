@@ -502,6 +502,7 @@ export function AdminPage({ locale, initialAuthenticated }: AdminPageProps) {
                     className={styles.select}
                   >
                     <option value="product">product</option>
+                    <option value="team">team</option>
                     <option value="laravel">laravel</option>
                     <option value="php">php</option>
                     <option value="commercial">commercial</option>

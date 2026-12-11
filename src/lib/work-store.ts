@@ -14,9 +14,10 @@ const WORK_DIR = path.join(process.cwd(), "content", "work");
 
 const KIND_ORDER: Record<CaseStudyKind, number> = {
   product: 0,
-  laravel: 1,
-  php: 2,
-  commercial: 3,
+  team: 1,
+  laravel: 2,
+  php: 3,
+  commercial: 4,
 };
 
 function sortCaseStudies(items: CaseStudyWithBody[]): CaseStudyWithBody[] {

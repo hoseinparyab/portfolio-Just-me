@@ -215,7 +215,7 @@
 }
 
 .themeBtn:hover svg {
-  transform: rotate(14deg) scale(1.04);
+  transform: rotate(10deg) scale(1.02);
 }
 
 .menuBtn {
@@ -238,7 +238,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-card);
   box-shadow: var(--shadow-lg);
-  animation: rise-in 400ms var(--ease-out) both;
+  animation: rise-in 600ms var(--ease-out) both;
 }
 
 .mobileNav .navLink {

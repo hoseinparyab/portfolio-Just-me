@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
 
-export type CaseStudyKind = "product" | "laravel" | "php" | "commercial";
+export type CaseStudyKind = "product" | "team" | "laravel" | "php" | "commercial";
 
 export type CaseStudy = {
   slug: string;
@@ -77,12 +77,13 @@ export function getAllCaseStudies(): CaseStudy[] {
     };
   });
 
-  // Keep a stable order: live products -> Laravel -> PHP -> commercial
+  // Keep a stable order: products -> team studio -> Laravel -> PHP -> commercial
   const order: Record<CaseStudyKind, number> = {
     product: 0,
-    laravel: 1,
-    php: 2,
-    commercial: 3,
+    team: 1,
+    laravel: 2,
+    php: 3,
+    commercial: 4,
   };
   return items.sort(
     (a, b) =>

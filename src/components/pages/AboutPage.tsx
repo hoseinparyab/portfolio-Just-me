@@ -202,7 +202,7 @@ export function AboutPage({ locale }: AboutPageProps) {
           {experience.body}
         </p>
         <p style={{ color: "var(--ink-muted)", fontSize: "var(--text-sm)" }}>
-          {t.home.teamNote}{" "}
+          <strong style={{ color: "var(--ink)" }}>{t.home.teamNote}</strong>{" "}
           <a
             href={t.home.teamUrl}
             target="_blank"
@@ -211,7 +211,8 @@ export function AboutPage({ locale }: AboutPageProps) {
           >
             {t.home.teamName} (najino.com)
           </a>
-          .
+          {" · "}
+          {locale === "fa" ? "۱۴۰۳ – اکنون" : "2024 – Present"}.
         </p>
       </section>
 

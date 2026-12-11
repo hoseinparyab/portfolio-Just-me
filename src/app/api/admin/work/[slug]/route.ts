@@ -6,7 +6,7 @@ import { deleteWorkInStore, updateWorkInStore } from "@/lib/work-store";
 
 export const runtime = "nodejs";
 
-const VALID_KINDS: CaseStudyKind[] = ["product", "laravel", "php", "commercial"];
+const VALID_KINDS: CaseStudyKind[] = ["product", "team", "laravel", "php", "commercial"];
 
 function isValidSlug(slug: string): boolean {
   return /^[a-z0-9-]+$/.test(slug);

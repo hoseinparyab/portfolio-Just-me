@@ -88,6 +88,13 @@ export function HomePage({ locale }: HomePageProps) {
     locale === "fa"
       ? [
           {
+            title: "هم‌بنیان‌گذار و توسعه‌دهنده بک‌اند",
+            org: "تیم ناجینو · قائم‌شهر، مازندران",
+            period: "۱۴۰۳ – اکنون",
+            description:
+              "هم‌بنیان‌گذاری استودیوی نرم‌افزاری ناجینو، توسعه بک‌اند و مدیریت پروژه‌های تیمی در حوزه توسعه وب و طراحی UI/UX.",
+          },
+          {
             title: "برنامه‌نویس بک‌اند فریلنس",
             org: "خوداشتغال · قائم‌شهر، مازندران",
             period: "بیش از ۶ سال",
@@ -110,6 +117,13 @@ export function HomePage({ locale }: HomePageProps) {
           },
         ]
       : [
+          {
+            title: "Co-founder & Back-End Developer",
+            org: "Najino Team · Qaem Shahr, Mazandaran",
+            period: "2024 – Present",
+            description:
+              "Co-founded the Najino software studio, handle back-end development and manage team projects across web development and UI/UX.",
+          },
           {
             title: "Freelance Back-End Developer",
             org: "Self-employed · Qaem Shahr, Mazandaran",

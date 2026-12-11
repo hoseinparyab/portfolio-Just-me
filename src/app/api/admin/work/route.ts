@@ -6,7 +6,7 @@ import { createWorkInStore, getAllWorkFromStore } from "@/lib/work-store";
 
 export const runtime = "nodejs";
 
-const VALID_KINDS: CaseStudyKind[] = ["product", "laravel", "php", "commercial"];
+const VALID_KINDS: CaseStudyKind[] = ["product", "team", "laravel", "php", "commercial"];
 
 function sanitizeSlug(raw: string): string {
   return raw

@@ -73,7 +73,7 @@ export const dictionary = {
       teamLabel: "Team I manage",
       teamName: "Najino",
       teamUrl: "https://najino.com/",
-      teamNote: "I also lead and manage our team projects at",
+      teamNote: "Co-founder, back-end developer and project lead at",
       finalTitle: "Let's build a back end that holds up",
       finalSubtitle:
         "Open to freelance Laravel/PHP projects and full-time remote back-end roles.",
@@ -100,6 +100,7 @@ export const dictionary = {
       },
       kinds: {
         product: "Live product",
+        team: "Team studio",
         laravel: "Laravel",
         php: "PHP",
         commercial: "Commercial",
@@ -205,7 +206,7 @@ export const dictionary = {
       teamLabel: "تیم تحت مدیریت",
       teamName: "ناجینو (Najino)",
       teamUrl: "https://najino.com/",
-      teamNote: "مدیریت و راهبری پروژه‌های تیمی در",
+      teamNote: "هم‌بنیان‌گذار، توسعه‌دهنده بک‌اند و مدیر پروژه‌ها در",
       finalTitle: "بیایید بک‌اندی بسازیم که دوام بیاورد",
       finalSubtitle:
         "آماده پروژه‌های فریلنسری Laravel/PHP و موقعیت‌های شغلی ریموت بک‌اند.",
@@ -232,6 +233,7 @@ export const dictionary = {
       },
       kinds: {
         product: "محصول زنده",
+        team: "استودیوی تیمی",
         laravel: "Laravel",
         php: "PHP",
         commercial: "تجاری",
